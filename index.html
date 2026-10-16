@@ -70,10 +70,14 @@
   /* ── 탭 ── */
   .tabs{display:flex; position:sticky; top:0; z-index:5; background:var(--bg);
     border-bottom:1px solid var(--line);}
-  .tabs{overflow-x:auto; scrollbar-width:none;}
-  .tabs::-webkit-scrollbar{display:none;}
-  .tabs button{flex:1 0 auto; background:none; border:none; color:var(--sub); font-size:14px; white-space:nowrap;
-    font-weight:800; padding:13px 8px; border-bottom:3px solid transparent; letter-spacing:-0.3px;}
+  .tabs button{flex:1; background:none; border:none; color:var(--sub); font-size:15px; white-space:nowrap;
+    font-weight:800; padding:13px 4px; border-bottom:3px solid transparent; letter-spacing:-0.3px;}
+  header{position:relative;}
+  header .gear{position:absolute; right:10px; top:50%; transform:translateY(-50%); width:42px; height:42px;
+    background:none; border:1px solid var(--line); border-radius:10px; color:var(--sub); font-size:20px; padding:0;}
+  header .gear.on{border-color:var(--acc); color:var(--acc);}
+  #toolSeg{padding:10px 14px 0;}
+  #toolSeg button{padding:9px 4px; font-size:13px;}
   .tabs button.on{color:var(--acc); border-bottom-color:var(--acc);}
   /* ── 철제엣지 모듈 ── */
   main{padding:12px; max-width:560px; margin:0 auto;}
@@ -142,6 +146,10 @@
     border-radius:8px; font-size:18px; font-weight:800; padding:0;}
   .vrow .vn{width:auto; min-width:52px; background:none; border:none; color:var(--acc); font-size:15px;}
   .vrow.need .vn{color:var(--red);}
+  .eqmv{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px;}
+  .eqmv:empty{display:none;}
+  .eqmv button{background:#15171A; border:1px dashed var(--acc); color:var(--acc); border-radius:8px; padding:7px 10px; font-size:12.5px; font-weight:700;}
+  .eqmv[data-back] button{border-color:var(--line); color:var(--sub);}
   /* ── 영수증 ── */
   #p_cats{display:flex; flex-wrap:wrap; gap:6px;}
   #p_cats button{flex:1 1 30%; background:#15171A; border:1px solid var(--line); color:var(--sub);
@@ -210,6 +218,9 @@
   details.fold[open] > summary::after{transform:rotate(180deg);}
   details.fold > summary .sub{font-size:11px; color:var(--sub); font-weight:500; margin-left:8px;}
   details.fold .foldbody{padding:0 14px 14px;}
+  details.fold.sub2{background:#15171A; margin-bottom:8px;}
+  details.fold.sub2 > summary{padding:12px; font-size:13px;}
+  details.fold.sub2 .foldbody{padding:0 12px 12px;}
   /* ── 결제 ── */
   .payrow{border:1px solid var(--line); border-radius:10px; padding:11px; margin-bottom:8px; background:#15171A;}
   .payrow.done{opacity:.55;}
@@ -277,6 +288,34 @@
   .zx div{flex:1; line-height:1.45;} .zx div span{color:var(--sub); font-size:11.5px;}
   .zx b{color:var(--acc); white-space:nowrap;}
   .zx button{background:#15171A; border:1px solid var(--line); color:var(--sub); border-radius:7px; padding:6px 9px; font-size:11.5px; font-weight:700;}
+  /* ── 통합검색 ── */
+  .qbox{display:flex; gap:8px;}
+  .qbox input{flex:1; min-width:0; background:#101214; border:1px solid var(--acc); border-radius:10px; color:var(--txt);
+    font-size:16px; padding:12px; font-weight:600;}
+  .qbox button{flex:0 0 auto; background:var(--acc); border:none; color:#1A1A1A; border-radius:10px; padding:0 16px; font-size:15px; font-weight:800;}
+  .qchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+  .qchips:empty{display:none;}
+  .qchips button{background:#15171A; border:1px solid var(--line); color:var(--sub); border-radius:16px; padding:7px 11px; font-size:12.5px; font-weight:600;}
+  #q_how{font-size:12px; color:var(--sub); line-height:1.6; margin-top:8px;}
+  #q_how:empty{display:none;}
+  #q_how b{color:var(--acc); font-weight:700;}
+  .qsum{background:var(--panel); border:1px solid var(--acc); border-radius:12px; padding:12px 14px; margin-bottom:12px; font-size:14px; line-height:1.7;}
+  .qsum .big{font-size:22px; font-weight:800; color:var(--acc);}
+  .qsum .v{display:flex; justify-content:space-between; gap:8px; border-top:1px solid var(--line); padding-top:6px; margin-top:6px; font-size:13px;}
+  .qsum .v span{color:var(--sub); text-align:right;}
+  .qr{border-bottom:1px solid var(--line);}
+  .qr:last-child{border-bottom:none;}
+  .qr > button{display:block; width:100%; text-align:left; background:none; border:none; color:var(--txt); padding:10px 2px; font-size:14px; line-height:1.5;}
+  .qr > button b{font-weight:800; margin-right:6px;}
+  .qr > button span{color:var(--sub); font-size:12.5px;}
+  .qr > button i{display:block; font-style:normal; color:var(--acc); font-size:12.5px; margin-top:2px;}
+  .qr .qd{display:none; padding:0 2px 10px;}
+  .qr.open .qd{display:block;}
+  .qr .qd pre{margin:0 0 8px; white-space:pre-wrap; font-size:13px; line-height:1.6; background:#15171A; border:1px solid var(--line); border-radius:8px; padding:9px 10px; color:var(--txt); font-family:inherit;}
+  .qr .qd div{display:flex; gap:8px;}
+  .qr .qd div button{flex:1; background:#2A2E33; border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:10px 4px; font-size:13px; font-weight:800;}
+  .qsheet{position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:60; display:flex; align-items:flex-end;}
+  .qsheetIn{width:100%; background:var(--panel); border-top:2px solid var(--acc); padding:16px 14px calc(16px + env(safe-area-inset-bottom));}
 </style>
 </head>
 <body>
@@ -284,22 +323,25 @@
 <header>
   <div class="tag">제작시안</div>
   <div class="tt">
-    <h1>현장 도구</h1>
-    <p>그레이팅 · 엣지 · 일보 · 영수증 · 추가공정 · 결제 · 원가 <span style="color:var(--acc); font-weight:700;">v43</span></p>
+    <h1>현장 도구 <span style="color:var(--acc); font-size:12px; font-weight:700;">v45</span></h1>
   </div>
+  <button id="tabS" type="button" class="gear" aria-label="설정">⚙</button>
 </header>
 
 <nav class="tabs">
-  <button id="tabG" class="on" type="button">그레이팅</button>
-  <button id="tabE" type="button">철제엣지</button>
-  <button id="tabR" type="button">현장일보</button>
+  <button id="tabR" type="button">작업일보</button>
   <button id="tabP" type="button">영수증</button>
-  <button id="tabX" type="button">추가공정</button>
-  <button id="tabY" type="button">결제</button>
-  <button id="tabZ" type="button">원가</button>
+  <button id="tabQ" type="button">검색</button>
+  <button id="tabT" type="button">기타</button>
 </nav>
+<div id="toolSeg" class="seg" style="display:none;">
+  <button id="tabZ" type="button">현장</button>
+  <button id="tabX" type="button">추가공정</button>
+  <button id="tabG" type="button">그레이팅</button>
+  <button id="tabE" type="button">철제엣지</button>
+</div>
 
-<div id="pageG">
+<div id="pageG" style="display:none">
 <section class="panel">
   <div class="field full">
     <label>제작 유형</label>
@@ -410,10 +452,12 @@
       <div class="chips" id="r_c_crew"></div>
       <div class="chips gongsu" data-for="r_crew"></div>
       <div class="vend" data-for="r_crew"></div>
+      <div class="eqmv" data-crew="r_crew" data-eq="r_equip"></div>
       <div class="full" id="r_fullFields">
         <div class="grid">
           <div class="fld full"><label>작업장비</label><input id="r_equip" type="text" value="X"></div>
           <div class="chips" id="r_c_equip"></div>
+          <div class="eqmv" data-back="1" data-crew="r_crew" data-eq="r_equip"></div>
           <div class="fld full"><label>농장자재</label><input id="r_mat" type="text" value="X"></div>
           <div class="chips" id="r_c_mat"></div>
           <div class="fld full"><label>작업내용</label><input id="r_work" type="text" placeholder="예) 타일 작업, 블럭작업, 가다 보강, 수전 교체 외"></div>
@@ -429,8 +473,10 @@
           <div class="chips" id="r_c_crew2"></div>
           <div class="chips gongsu" data-for="r_crew2"></div>
       <div class="vend" data-for="r_crew2"></div>
+      <div class="eqmv" data-crew="r_crew2" data-eq="r_equip2"></div>
           <div class="fld full rw"><label>작업장비</label><input id="r_equip2" type="text" value="X"></div>
           <div class="chips rw" id="r_c_equip2"></div>
+          <div class="eqmv rw" data-back="1" data-crew="r_crew2" data-eq="r_equip2"></div>
           <div class="fld full rw"><label>농장자재</label><input id="r_mat2" type="text" value="X"></div>
           <div class="chips rw" id="r_c_mat2"></div>
           <div class="fld full rw"><label>작업내용</label><input id="r_work2" type="text"></div>
@@ -446,8 +492,10 @@
           <div class="chips" id="r_c_crew3"></div>
           <div class="chips gongsu" data-for="r_crew3"></div>
       <div class="vend" data-for="r_crew3"></div>
+      <div class="eqmv" data-crew="r_crew3" data-eq="r_equip3"></div>
           <div class="fld full rw"><label>작업장비</label><input id="r_equip3" type="text" value="X"></div>
           <div class="chips rw" id="r_c_equip3"></div>
+          <div class="eqmv rw" data-back="1" data-crew="r_crew3" data-eq="r_equip3"></div>
           <div class="fld full rw"><label>농장자재</label><input id="r_mat3" type="text" value="X"></div>
           <div class="chips rw" id="r_c_mat3"></div>
           <div class="fld full rw"><label>작업내용</label><input id="r_work3" type="text"></div>
@@ -495,11 +543,13 @@
     </div>
     <p class="hint">내일 일정의 현장·인원은 내일 앱을 열면 오늘 일보에 자동 입력돼요.</p>
   </div>
-  <div class="card">
-    <h2>미리보기</h2>
-    <pre id="r_out"></pre>
-  </div>
-  <details class="fold"><summary>지난 일보 검색·불러오기<span class="sub">기록 찾기 · 카톡/파일 가져오기</span></summary>
+  <details class="fold"><summary>미리보기<span class="sub">보내기 전 확인</span></summary>
+  <div class="foldbody"><pre id="r_out"></pre></div>
+  </details>
+  <div id="r_legacy" style="display:none">
+  <details class="fold"><summary>기록<span class="sub">검색 · 가져오기 · 월 결산</span></summary>
+  <div class="foldbody">
+  <details class="fold sub2"><summary>지난 일보 검색·불러오기</summary>
   <div class="foldbody">
     <h2 style="font-size:12px; font-weight:700; color:var(--acc); letter-spacing:1px; margin:0 0 10px;">지난 일보 검색</h2>
     <div class="fld"><label>업체·현장·작업내용으로 검색</label><input id="r_q" type="text" placeholder="예) 에스타일"></div>
@@ -518,21 +568,8 @@
       <button id="r_export" type="button" style="flex:1; background:#2A2E33; color:var(--txt); border:1px solid var(--line); border-radius:10px; padding:12px 6px; font-size:13px; font-weight:800;">파일(.md) 내보내기</button>
       <button id="r_calMonth" type="button" style="flex:1; background:#2A2E33; color:var(--txt); border:1px solid var(--acc); border-radius:10px; padding:12px 6px; font-size:13px; font-weight:800;">📅 이 달 달력에 넣기</button>
     </div>
-    <div style="border-top:1px dashed var(--line); margin-top:12px; padding-top:12px;">
-      <label id="r_impFileBtn" style="display:block; text-align:center; cursor:pointer; background:#2A2E33; border:1px solid var(--acc); color:var(--acc); border-radius:10px; padding:12px 6px; font-size:14px; font-weight:800; margin-bottom:8px;">📄 월간 일보 파일(.md/.txt) 불러오기
-        <input type="file" id="r_impFile" accept=".md,.txt,text/plain,text/markdown"
-          style="position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; clip:rect(0 0 0 0);">
-      </label>
-      <div class="fld"><label>또는 카톡에서 복사해 붙여넣기</label>
-        <textarea id="r_imp" rows="5" style="width:100%; background:#15171A; border:1px solid var(--line); border-radius:8px; color:var(--txt); font-size:14px; padding:9px 10px; font-family:inherit; line-height:1.6;" placeholder="예)&#10;7월 3일(금) 김포 운양동1256-1&#10;-작업인원: 공철민,에스타일 5명&#10;-작업내용: 타일 작업&#10;&#10;여러 날을 한 번에 붙여넣어도 돼요 (빈 줄로 구분)"></textarea>
-      </div>
-      <div class="fld"><label>연도 (제목에 연도가 없을 때 적용)</label><input id="r_impYear" type="number" inputmode="numeric" placeholder="예) 2026"></div>
-      <div id="r_impPrev" class="hint" style="margin:2px 0 8px;"></div>
-      <button id="r_impBtn" type="button" style="width:100%; background:#2A2E33; border:1px solid var(--acc); color:var(--acc); border-radius:10px; padding:12px 6px; font-size:14px; font-weight:800;">미리보기 확인 후 가져오기</button>
-    </div>
-  </div>
   </details>
-  <details class="fold"><summary>월 결산 · 달력 넣기<span class="sub">업체별 공수 · 달력 일괄 등록</span></summary>
+  <details class="fold sub2"><summary>월 결산 · 달력 넣기</summary>
   <div class="foldbody">
     <h2 style="font-size:12px; font-weight:700; color:var(--acc); letter-spacing:1px; margin:0 0 10px;">월 결산 (업체별 전체)</h2>
     <div class="grid">
@@ -557,6 +594,10 @@
     <p class="hint">날짜별 현장·작업내용 한 줄 요약이에요. 복사해서 네이버 캘린더·메모 등에 붙여넣으세요.</p>
   </div>
   </details>
+  </div>
+  </details>
+
+  </div>
 </main>
 <div class="bar">
   <button id="r_btnCal" type="button" style="background:#2A2E33; color:var(--txt); border:1px solid var(--line);">📅 달력</button>
@@ -641,34 +682,33 @@
 </div>
 </div>
 
-<div id="pageY" style="display:none">
+<div id="pageQ" style="display:none">
 <main>
   <div class="card">
-    <div class="seg" style="margin-bottom:10px;">
-      <button id="y_mSite" type="button" class="on">현장별 정산</button>
-      <button id="y_mMon" type="button">월별 보기</button>
+    <div class="qbox">
+      <input id="q_in" type="search" enterkeyhint="search" autocomplete="off" placeholder="예) 9월,10월 매향리 035 굴삭기">
+      <button id="q_go" type="button">검색</button>
     </div>
-    <div class="fld" id="y_siteWrap">
-      <label>현장 선택 (기간 상관없이 그 현장 전체)</label>
-      <select id="y_siteSel" style="width:100%; background:#101214; border:1px solid var(--line); border-radius:8px; color:var(--txt); font-size:15px; padding:10px; font-weight:600;"></select>
-    </div>
-    <div class="fld" id="y_monWrap" style="display:none;">
-      <label>대상 월</label><input id="y_mon" type="month" style="width:100%; background:#101214; border:1px solid var(--line); border-radius:8px; color:var(--txt); font-size:15px; padding:9px 10px; font-weight:600;">
-    </div>
-    <button id="y_onlyDue" type="button" style="width:100%; margin-top:8px; background:#15171A; border:1px solid var(--line); color:var(--sub); border-radius:8px; padding:11px 4px; font-size:13px; font-weight:700;">미결제만 보기</button>
-    <p class="hint">현장별: 한 현장에 들어온 업체를 기간(달 넘어가도) 상관없이 합산해요. 인력(개인 이름)은 빼고 업체(○명)만 잡습니다. 빠진 곳은 아래에서 직접 추가하세요.</p>
-    <div id="y_sum"></div>
+    <div id="q_chips" class="qchips"></div>
+    <div id="q_how"></div>
   </div>
-
-  <div class="card">
-    <h2>업체별 결제 체크</h2>
-    <div id="y_list"></div>
-    <div class="fld" style="margin-top:10px;"><label>업체 직접 추가</label><input id="y_addName" type="text" placeholder="업체명 입력 후 엔터"></div>
+  <div id="q_sumBox"></div>
+  <div class="card" id="q_listCard">
+    <h2 id="q_listTitle">최근 일보</h2>
+    <div id="q_list"></div>
   </div>
 </main>
-<div class="bar">
-  <button id="y_copy" type="button" style="background:#2A2E33; color:var(--txt); border:1px solid var(--line);">현황 복사</button>
-  <button id="y_share" type="button" style="background:var(--acc); color:#1A1A1A;">공유</button>
+<div class="bar" id="q_bar" style="display:none;">
+  <button id="q_copy" type="button" style="background:#2A2E33; color:var(--txt); border:1px solid var(--line);">복사</button>
+  <button id="q_more" type="button" style="background:#2A2E33; color:var(--txt); border:1px solid var(--line);">파일·달력</button>
+  <button id="q_share" type="button" style="background:var(--acc); color:#1A1A1A;">공유</button>
+</div>
+<div id="q_sheet" class="qsheet" style="display:none;">
+  <div class="qsheetIn">
+    <button id="q_md" type="button" class="zbtn">검색 결과 파일(.md)로 저장</button>
+    <button id="q_ics" type="button" class="zbtn" style="margin-top:8px;">📅 검색된 날짜 달력에 넣기</button>
+    <button id="q_close" type="button" class="zbtn" style="margin-top:8px; color:var(--sub);">닫기</button>
+  </div>
 </div>
 </div>
 
@@ -677,33 +717,66 @@
   <div class="card">
     <h2>현장</h2>
     <select id="z_siteSel" class="zsel"></select>
-    <div class="fld" style="margin-top:8px;"><input id="z_siteNew" type="text" placeholder="목록에 없는 현장은 입력 후 엔터"></div>
-    <p class="hint">일보에 쓴 현장명이 그대로 목록에 떠요. 견적서는 이 현장에 붙습니다.</p>
+    <div class="fld" style="margin-top:8px;"><input id="z_siteNew" type="text" placeholder="새 현장은 입력 후 엔터 (일보 현장은 자동)"></div>
+    
   </div>
 
   <div class="card">
-    <h2>견적서</h2>
+    <div id="z_sum"></div>
+    <div id="z_secs"></div>
+  </div>
+
+  <details class="fold" id="z_fVend"><summary>업체 투입<span class="sub" id="z_fVendSub">공수 · 공종 연결</span></summary>
+  <div class="foldbody">
+    <div id="z_vends"></div>
+    <p class="hint">일보에 ○명으로 적힌 업체만 잡아요. 자사 인력(개인 이름)은 빠집니다. 단가는 ⚙ 설정에서 넣어요.</p>
+  </div>
+  </details>
+
+  <details class="fold" id="z_fPay"><summary>결제 체크<span class="sub">업체별 지급 · 미결제</span></summary>
+  <div class="foldbody">
+
+  <div>
+    <div class="seg" style="margin-bottom:10px;">
+      <button id="y_mSite" type="button" class="on">현장별 정산</button>
+      <button id="y_mMon" type="button">월별 보기</button>
+    </div>
+    <div class="fld" id="y_siteWrap" style="display:none;">
+      <label>현장 선택 (기간 상관없이 그 현장 전체)</label>
+      <select id="y_siteSel" style="width:100%; background:#101214; border:1px solid var(--line); border-radius:8px; color:var(--txt); font-size:15px; padding:10px; font-weight:600;"></select>
+    </div>
+    <div class="fld" id="y_monWrap" style="display:none;">
+      <label>대상 월</label><input id="y_mon" type="month" style="width:100%; background:#101214; border:1px solid var(--line); border-radius:8px; color:var(--txt); font-size:15px; padding:9px 10px; font-weight:600;">
+    </div>
+    <button id="y_onlyDue" type="button" style="width:100%; margin-top:8px; background:#15171A; border:1px solid var(--line); color:var(--sub); border-radius:8px; padding:11px 4px; font-size:13px; font-weight:700;">미결제만 보기</button>
+    <p class="hint">현장별은 위에서 고른 현장 전체, 월별은 그 달 모든 현장 기준이에요.</p>
+    <div id="y_sum"></div>
+  </div>
+
+  <div>
+    <h2 style="font-size:12px; font-weight:700; color:var(--acc); letter-spacing:1px; margin:14px 0 8px;">업체별</h2>
+    <div id="y_list"></div>
+    <div class="fld" style="margin-top:10px;"><label>업체 직접 추가</label><input id="y_addName" type="text" placeholder="업체명 입력 후 엔터"></div>
+  </div>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <button id="y_copy" type="button" class="zbtn" style="flex:1;">결제현황 복사</button>
+      <button id="y_share" type="button" class="zbtn acc" style="flex:1;">공유</button>
+    </div>
+  </div>
+  </details>
+
+  <details class="fold"><summary>견적서<span class="sub" id="z_fEstSub">엑셀 불러오기</span></summary>
+  <div class="foldbody">
     <label class="zfile">엑셀 견적서 불러오기 (.xlsx)
       <input type="file" id="z_file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
     </label>
     <div id="z_imp"></div>
     <div id="z_ests"></div>
   </div>
+  </details>
 
-  <div class="card">
-    <h2>원가 현황</h2>
-    <div id="z_sum"></div>
-    <div id="z_secs"></div>
-  </div>
-
-  <div class="card">
-    <h2>업체 투입</h2>
-    <div id="z_vends"></div>
-    <p class="hint">일보에 ○명으로 적힌 업체만 잡아요. 자사 인력(개인 이름)은 빠집니다. 일당·인원별 단가는 모든 현장 공통, 도급 금액은 현장마다 따로 저장돼요.</p>
-  </div>
-
-  <div class="card">
-    <h2>기타 비용 (자재·장비·잡비)</h2>
+  <details class="fold"><summary>기타 비용<span class="sub">자재 · 장비 · 잡비</span></summary>
+  <div class="foldbody">
     <div id="z_extra"></div>
     <div class="grid" style="margin-top:8px;">
       <div class="fld"><label>날짜</label><input id="z_exD" type="date"></div>
@@ -713,9 +786,40 @@
     </div>
     <button id="z_exAdd" type="button" class="zbtn" style="margin-top:8px;">비용 추가</button>
   </div>
+  </details>
+</main>
+<div class="bar">
+  <button id="z_copy" type="button" style="background:#2A2E33; color:var(--txt); border:1px solid var(--line);">원가현황 복사</button>
+  <button id="z_share" type="button" style="background:var(--acc); color:#1A1A1A;">공유</button>
+</div>
+</div>
 
-  <details class="fold"><summary>전체 백업<span class="sub">폰 바꾸기 전에 꼭</span></summary>
-  <div class="foldbody">
+<div id="pageS" style="display:none">
+<main>
+  <div class="card">
+    <h2>업체 단가</h2>
+    <div id="s_vends"></div>
+    <p class="hint">모든 현장에 공통으로 적용돼요. 도급 금액은 현장마다 달라서 현장 탭 → 업체 투입에서 넣습니다.</p>
+  </div>
+  <div class="card">
+    <h2>예전 일보 가져오기</h2>
+    <p class="hint" style="margin-top:0;">카톡으로만 보낸 일보는 여기서 한 번 넣어야 검색에 잡혀요.</p>
+    <div>
+      <label id="r_impFileBtn" style="display:block; text-align:center; cursor:pointer; background:#2A2E33; border:1px solid var(--acc); color:var(--acc); border-radius:10px; padding:12px 6px; font-size:14px; font-weight:800; margin-bottom:8px;">📄 월간 일보 파일(.md/.txt) 불러오기
+        <input type="file" id="r_impFile" accept=".md,.txt,text/plain,text/markdown"
+          style="position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; clip:rect(0 0 0 0);">
+      </label>
+      <div class="fld"><label>또는 카톡에서 복사해 붙여넣기</label>
+        <textarea id="r_imp" rows="5" style="width:100%; background:#15171A; border:1px solid var(--line); border-radius:8px; color:var(--txt); font-size:14px; padding:9px 10px; font-family:inherit; line-height:1.6;" placeholder="예)&#10;7월 3일(금) 김포 운양동1256-1&#10;-작업인원: 공철민,에스타일 5명&#10;-작업내용: 타일 작업&#10;&#10;여러 날을 한 번에 붙여넣어도 돼요 (빈 줄로 구분)"></textarea>
+      </div>
+      <div class="fld"><label>연도 (제목에 연도가 없을 때 적용)</label><input id="r_impYear" type="number" inputmode="numeric" placeholder="예) 2026"></div>
+      <div id="r_impPrev" class="hint" style="margin:2px 0 8px;"></div>
+      <button id="r_impBtn" type="button" style="width:100%; background:#2A2E33; border:1px solid var(--acc); color:var(--acc); border-radius:10px; padding:12px 6px; font-size:14px; font-weight:800;">미리보기 확인 후 가져오기</button>
+    </div>
+
+  </div>
+  <div class="card">
+    <h2>전체 백업</h2>
     <p class="hint" style="margin-top:0;">일보 기록·결제·견적서·단가 등 앱에 저장된 모든 데이터를 파일 하나로 내보내요. 데이터는 이 폰 브라우저에만 있어서, 캐시를 지우거나 폰을 바꾸면 사라집니다.</p>
     <div style="display:flex; gap:8px; margin-top:8px;">
       <button id="z_bkOut" type="button" class="zbtn" style="flex:1;">백업 내보내기</button>
@@ -723,13 +827,8 @@
         <input type="file" id="z_bkIn" accept=".json,application/json" style="position:absolute; width:1px; height:1px; opacity:0; overflow:hidden;">
       </label>
     </div>
-  </div>
-  </details>
+    </div>
 </main>
-<div class="bar">
-  <button id="z_copy" type="button" style="background:#2A2E33; color:var(--txt); border:1px solid var(--line);">현황 복사</button>
-  <button id="z_share" type="button" style="background:var(--acc); color:#1A1A1A;">공유</button>
-</div>
 </div>
 
 <div id="toast"></div>
@@ -1368,7 +1467,79 @@
     }
     return s;
   }
-  function render(){ $("r_out").textContent = build(); renderVendAll(); }
+  function render(){ $("r_out").textContent = build(); renderVendAll(); renderEqAll(); }
+
+  /* ── 인원 칸에 섞인 장비 → 장비 칸으로 ── */
+  function nsp(x){ return String(x || "").replace(/\s+/g, ""); }
+  function isEquipTok(tk){
+    tk = (tk || "").trim();
+    if(!tk || tk === "X" || /[0-9]+\s*명/.test(tk)) return false;
+    var t = nsp(tk);
+    try{ if(JSON.parse(localStorage.getItem("rb_notequip") || "{}")[t]) return false; }catch(e){}
+    if(/굴삭기|굴착기|포크레인|포클레인|덤프|지게차|크레인|스카이|롤러|카고|브레이커|로더|밥캣|바브캣|살수차|펌프카|레미콘|트럭|콤팩터|컴팩터|미니굴/.test(t)) return true;
+    if(/^0\.?\d{1,2}W?$/i.test(t)) return true;
+    try{
+      var eq = JSON.parse(localStorage.getItem("rb_equip") || "{}");
+      return Object.keys(eq).some(function(k){ return k !== "X" && nsp(k) === t; });
+    }catch(e){ return false; }
+  }
+  function addEquip(id, list){
+    var v = $(id).value.trim();
+    var arr = (v === "" || v === "X") ? [] : v.split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+    list.forEach(function(x){ if(arr.map(nsp).indexOf(nsp(x)) < 0) arr.push(x); });
+    $(id).value = arr.length ? arr.join(",") : "X";
+  }
+  function dropTok(id, tok){
+    var arr = $(id).value.split(",").map(function(x){ return x.trim(); }).filter(function(x){ return x && nsp(x) !== nsp(tok); });
+    return arr;
+  }
+  function movedGet(){
+    try{ var m = JSON.parse(localStorage.getItem("rb_moved") || "null"); if(m && m.d === iso(new Date())) return m.m || {}; }catch(e){}
+    return {};
+  }
+  function movedSet(m){ try{ localStorage.setItem("rb_moved", JSON.stringify({d: iso(new Date()), m: m})); }catch(e){} }
+  function splitCarry(){
+    var moved = {}, all = [];
+    [["r_crew","r_equip"],["r_crew2","r_equip2"],["r_crew3","r_equip3"]].forEach(function(p){
+      var toks = $(p[0]).value.split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+      var eq = toks.filter(isEquipTok);
+      if(!eq.length) return;
+      $(p[0]).value = toks.filter(function(x){ return !isEquipTok(x); }).join(",");
+      addEquip(p[1], eq); moved[p[1]] = eq; all = all.concat(eq);
+    });
+    if(all.length){ movedSet(moved); setTimeout(function(){ toastR(all.join(", ") + " → 장비 칸으로 옮겼어요"); }, 600); }
+  }
+  function renderEqAll(){
+    var moved = movedGet();
+    Array.prototype.forEach.call(document.querySelectorAll(".eqmv"), function(box){
+      var cid = box.getAttribute("data-crew"), eid = box.getAttribute("data-eq"), back = box.hasAttribute("data-back");
+      box.innerHTML = "";
+      var items;
+      if(back){
+        var inEq = $(eid).value.split(",").map(nsp);
+        items = (moved[eid] || []).filter(function(x){ return inEq.indexOf(nsp(x)) >= 0; });
+      }else{
+        items = $(cid).value.split(",").map(function(x){ return x.trim(); }).filter(isEquipTok);
+      }
+      items.forEach(function(tk){
+        var b = document.createElement("button"); b.type = "button";
+        b.textContent = back ? "← " + tk + " 인원으로" : tk + " → 장비로";
+        b.addEventListener("click", function(){
+          if(back){
+            var arr = dropTok(eid, tk); $(eid).value = arr.length ? arr.join(",") : "X";
+            var c = $(cid).value.trim(); $(cid).value = c ? c + "," + tk : tk;
+            var m = movedGet(); m[eid] = (m[eid] || []).filter(function(x){ return nsp(x) !== nsp(tk); }); movedSet(m);
+            try{ var ne = JSON.parse(localStorage.getItem("rb_notequip") || "{}"); ne[nsp(tk)] = 1; localStorage.setItem("rb_notequip", JSON.stringify(ne)); }catch(e){}
+          }else{
+            $(cid).value = dropTok(cid, tk).join(",");
+            addEquip(eid, [tk]);
+          }
+          render();
+        });
+        box.appendChild(b);
+      });
+    });
+  }
   ["r_date","r_site","r_crew","r_equip","r_mat","r_work","r_tdate","r_tsite","r_tcrew","r_toff","r_tsite2","r_tcrew2","r_tsite3","r_tcrew3","r_site2","r_crew2","r_work2","r_equip2","r_mat2","r_site3","r_crew3","r_work3","r_equip3","r_mat3"]
     .forEach(function(id){ $(id).addEventListener("input", render); });
 
@@ -1482,6 +1653,7 @@
           $("r_blk"+n).style.display = "";
         });
         if(pl.length > 2) $("r_addSite").style.display = "none";
+        splitCarry();
       }
     }
   }catch(e){}
@@ -1524,6 +1696,19 @@
     $("r_addSite").style.display = (blkOn(2) && blkOn(3)) ? "none" : "";
     render(); toastR("전일 일보 불러옴 — 바뀐 것만 수정하세요");
   });
+
+  /* 검색 결과 → 오늘 일보로 불러오기 (날짜는 오늘 그대로) */
+  window.__fillReport = function(blocks){
+    blocks = blocks || [];
+    [1,2,3].forEach(function(n){
+      var b = blocks[n-1] || {}, sx = n === 1 ? "" : String(n);
+      $("r_site"+sx).value = b.site || ""; $("r_crew"+sx).value = b.crew || "";
+      $("r_work"+sx).value = b.work || ""; $("r_equip"+sx).value = b.equip || "X"; $("r_mat"+sx).value = b.mat || "X";
+      if(n > 1) $("r_blk"+n).style.display = blocks[n-1] ? "" : "none";
+    });
+    $("r_addSite").style.display = (blkOn(2) && blkOn(3)) ? "none" : "";
+    render(); toastR("불러옴 — 바뀐 것만 수정하세요");
+  };
 
   /* ── 일보 기록 저장·검색 ── */
   function loadLog(){
@@ -2811,9 +2996,15 @@
     var sel = $("y_siteSel"); var prev = sel.value;
     var list = siteList();
     sel.innerHTML = "";
-    if(!list.length){ var o=document.createElement("option"); o.textContent="(업체가 들어온 현장 없음)"; o.value=""; sel.appendChild(o); return; }
+    var zs0 = window.__zSite ? window.__zSite() : "";
+    if(!list.length && !zs0){ var o=document.createElement("option"); o.textContent="(업체가 들어온 현장 없음)"; o.value=""; sel.appendChild(o); return; }
     list.forEach(function(st){ var o=document.createElement("option"); o.value=st; o.textContent=st; sel.appendChild(o); });
     if(prev && list.indexOf(prev)>=0) sel.value = prev;
+    var zs = window.__zSite ? window.__zSite() : "";
+    if(zs){
+      if(list.indexOf(zs) < 0){ var oz=document.createElement("option"); oz.value=zs; oz.textContent=zs; sel.appendChild(oz); }
+      sel.value = zs;
+    }
   }
 
   /* 업체 공수 집계 — 현장별 또는 월별 */
@@ -3141,6 +3332,7 @@
   }
   function renderEsts(){
     var el = $("z_ests"), s = S(); el.innerHTML = "";
+    $("z_fEstSub").textContent = s.ests.length ? s.ests.length + "건 · " + nf(s.ests.reduce(function(t, e){ return t + e.total; }, 0)) + "원" : "엑셀 불러오기";
     if(!s.ests.length){ el.innerHTML = '<p class="hint">이 현장에 붙은 견적서가 없어요. 철거·토목·조경처럼 여러 개를 붙이면 합산됩니다.</p>'; return; }
     s.ests.forEach(function(e, i){
       var row = document.createElement("div"); row.className = "zest";
@@ -3229,16 +3421,17 @@
   function renderAnalysis(){
     var A = analyze(), s = A.s, total = A.vTot + A.xTot;
     var el = $("z_sum");
-    if(!s.ests.length && !total){ el.innerHTML = "견적서를 불러오고 업체 일당을 넣으면 여기서 현장 원가가 계산돼요."; $("z_secs").innerHTML = ""; return; }
+    if(!s.ests.length && !total){ el.innerHTML = "아래 <b>견적서</b>에서 엑셀을 불러오면 견적 대비 투입이 여기 나와요."; $("z_secs").innerHTML = ""; return; }
     var pct = A.sale ? Math.round(total / A.sale * 100) : 0;
-    var h = "견적 합계 <b>" + nf(A.sale) + "원</b> (VAT 별도)"
-      + "<br>실투입 <b>" + nf(total) + "원</b>" + (A.sale ? " · " + pct + "%" : "")
+    var h = (A.sale ? "견적 합계 <b>" + nf(A.sale) + "원</b> (VAT 별도)<br>" : "")
+      + "실투입 <b>" + nf(total) + "원</b>" + (A.sale ? " · " + pct + "%" : "")
       + "<br><span style='color:var(--sub); font-size:12.5px;'>업체 " + nf(A.vTot) + " + 기타 " + nf(A.xTot) + "</span>"
       + (A.sale ? "<br>남은 금액 <b>" + nf(A.sale - total) + "원</b>" : "");
     if(A.noRate.length) h += '<br><span class="warn">단가 미입력: ' + esc(A.noRate.join(", ")) + " — 금액에서 빠져 있어요</span>";
     if(A.missDays) h += '<br><span class="warn">인원 미기재 ' + A.missDays + "건은 1명으로 계산했어요</span>";
-    if(A.unmapped) h += '<br><span class="warn">공종 미지정 투입 ' + nf(A.unmapped) + "원</span>";
-    h += "<br><span style='color:var(--sub); font-size:11.5px;'>견적 금액은 이윤이 포함된 판매가라, 투입률은 매출 대비 비용이에요.</span>";
+    if(A.unmapped && s.ests.length) h += '<br><span class="warn">공종 미연결 투입 ' + nf(A.unmapped) + "원 — 업체 투입에서 공종을 고르세요</span>";
+    h += s.ests.length ? "<br><span style='color:var(--sub); font-size:11.5px;'>견적 금액은 이윤 포함 판매가라, %는 매출 대비 비용이에요.</span>"
+      : "<br><span style='color:var(--sub); font-size:12px;'>견적서를 불러오면 견적 대비 %가 나와요.</span>";
     el.innerHTML = h;
 
     var box = $("z_secs"); box.innerHTML = "";
@@ -3288,31 +3481,73 @@
     }
   }
 
+  /* 현장 탭: 업체별 공수·금액·공종 연결 (단가 편집은 설정으로) */
   function renderVends(){
     var el = $("z_vends"), s = S(), va = vendAll(), V = vendorsAt(curSite());
     var names = Object.keys(V).sort(function(a, b){ return V[b].g - V[a].g; });
     el.innerHTML = "";
+    var unmap = names.filter(function(n){ return !s.map[n]; }).length;
+    $("z_fVendSub").textContent = names.length ? names.length + "곳" + (unmap && s.ests.length ? " · 공종 미연결 " + unmap : "") : "업체 없음";
     if(!names.length){ el.innerHTML = '<p class="hint" style="margin-top:0;">이 현장 일보에 업체(○명)가 아직 없어요.</p>'; return; }
     names.forEach(function(nm){
       var info = V[nm], cfg = va[nm] || {}, mode = cfg.mode || "day";
       var row = document.createElement("div"); row.className = "zv" + (info.miss ? " miss" : "");
       row.innerHTML = '<div class="zt"><b>' + esc(nm) + "</b><span>" + r1(info.g) + "공수 · " + Object.keys(info.d).length + "일"
         + (info.miss ? ' <span class="w">· 인원 미기재 ' + info.miss + "건</span>" : "") + "</span></div>";
-      var seg = document.createElement("div"); seg.className = "seg";
-      [["day","1인 일당"],["tier","인원별"],["lump","도급"]].forEach(function(m){
-        var bb = document.createElement("button"); bb.type = "button"; bb.textContent = m[1];
-        if(mode === m[0]) bb.className = "on";
-        bb.addEventListener("click", function(){ var v = vendAll(); v[nm] = v[nm] || {}; v[nm].mode = m[0]; sj("zw_vend", v); renderVends(); renderAnalysis(); });
-        seg.appendChild(bb);
-      });
-      row.appendChild(seg);
-      var inp = document.createElement("input"); inp.type = "number"; inp.inputMode = "numeric";
       var cc = document.createElement("div"); cc.className = "zc";
       function showCost(){
         var c = vendCost(nm, info, S(), vendAll());
-        cc.textContent = c.set ? "= " + nf(c.cost) + "원" + (c.ext ? " (5명 초과일 포함·추정)" : "")
-          : (mode === "lump" ? "도급 금액을 넣으세요" : (mode === "tier" ? "인원별 금액을 넣으세요" : "일당을 넣으세요"));
+        cc.textContent = c.set ? (mode === "lump" ? "도급 " : "") + nf(c.cost) + "원" + (c.ext ? " (5명 초과일 추정)" : "") : "";
       }
+      if(mode === "lump"){
+        var inp = document.createElement("input"); inp.type = "number"; inp.inputMode = "numeric";
+        inp.placeholder = "이 현장 도급 금액 (원)"; inp.value = s.lump[nm] || "";
+        inp.addEventListener("input", function(){ var s2 = S(); s2.lump[nm] = parseFloat(inp.value) || 0; saveS(s2); showCost(); renderAnalysis(); });
+        row.appendChild(inp);
+      }else if(!vendCost(nm, info, s, va).set){
+        var go = document.createElement("button"); go.type = "button"; go.className = "zbtn"; go.style.marginBottom = "8px";
+        go.textContent = "단가 미입력 — ⚙ 설정에서 넣기";
+        go.addEventListener("click", function(){ if(window.__showTab) window.__showTab("S"); });
+        row.appendChild(go);
+      }
+      if(s.ests.length){
+        var sel = document.createElement("select"); fillSecSelect(sel, s, s.map[nm]);
+        sel.addEventListener("change", function(){ var s2 = S(); if(sel.value) s2.map[nm] = sel.value; else delete s2.map[nm]; saveS(s2); renderAnalysis(); renderVends(); });
+        row.appendChild(sel);
+      }
+      showCost(); row.appendChild(cc);
+      el.appendChild(row);
+    });
+  }
+
+  /* 설정: 업체 단가 (모든 현장 공통) */
+  function allVendorNames(){
+    var set = {}; Object.keys(vendAll()).forEach(function(n){ set[n] = 0; });
+    lj("rb_log", []).forEach(function(e){ (e.blocks || []).forEach(function(b){ (b.crew || "").split(",").forEach(function(tk){
+      var t = splitTok(tk); if(t.n !== null && t.n !== "?" && t.name) set[t.name] = (set[t.name] || 0) + 1; }); }); });
+    return Object.keys(set).sort(function(a, b){ return set[b] - set[a]; });
+  }
+  function renderRates(){
+    var el = $("s_vends"); el.innerHTML = "";
+    var names = allVendorNames();
+    if(!names.length){ el.innerHTML = '<p class="hint" style="margin-top:0;">일보에 업체(○명)를 쓰면 여기 자동으로 생겨요.</p>'; return; }
+    names.forEach(function(nm){
+      var va = vendAll(), cfg = va[nm] || {}, mode = cfg.mode || "day";
+      var row = document.createElement("details"); row.className = "fold sub2";
+      var summ = document.createElement("summary");
+      var label = mode === "lump" ? "도급" : mode === "tier" ? "인원별" : (cfg.rate ? "1인 " + nf(cfg.rate) : "");
+      var ok = mode === "lump" || (mode === "tier" ? (cfg.tier || []).some(function(x){ return +x > 0; }) : +cfg.rate > 0);
+      summ.innerHTML = esc(nm) + '<span class="sub"' + (ok ? "" : ' style="color:var(--red);"') + ">" + (ok ? esc(label) : "단가 미입력") + "</span>";
+      row.appendChild(summ);
+      var body = document.createElement("div"); body.className = "foldbody";
+      var seg = document.createElement("div"); seg.className = "seg"; seg.style.marginBottom = "8px";
+      [["day","1인 일당"],["tier","인원별"],["lump","도급"]].forEach(function(m){
+        var bb = document.createElement("button"); bb.type = "button"; bb.textContent = m[1];
+        if(mode === m[0]) bb.className = "on";
+        bb.addEventListener("click", function(){ var v = vendAll(); v[nm] = v[nm] || {}; v[nm].mode = m[0]; sj("zw_vend", v); renderRates(); openRow(nm); });
+        seg.appendChild(bb);
+      });
+      body.appendChild(seg);
       if(mode === "tier"){
         var tg = document.createElement("div"); tg.className = "ztier";
         var tier = (cfg.tier || []).slice(); while(tier.length < 5) tier.push("");
@@ -3320,31 +3555,34 @@
           var w = document.createElement("label"); w.textContent = (k + 1) + "명";
           var ti = document.createElement("input"); ti.type = "number"; ti.inputMode = "numeric"; ti.value = v || ""; ti.placeholder = "원";
           ti.addEventListener("input", function(){
-            var vv = vendAll(); vv[nm] = vv[nm] || {mode: "tier"}; vv[nm].mode = "tier";
+            var vv = vendAll(); vv[nm] = vv[nm] || {}; vv[nm].mode = "tier";
             var arr = (vv[nm].tier || []).slice(); while(arr.length < 5) arr.push(0);
-            arr[k] = parseFloat(ti.value) || 0; vv[nm].tier = arr; sj("zw_vend", vv); showCost(); renderAnalysis();
+            arr[k] = parseFloat(ti.value) || 0; vv[nm].tier = arr; sj("zw_vend", vv);
           });
           w.appendChild(ti); tg.appendChild(w);
         });
-        row.appendChild(tg);
-        var th = document.createElement("p"); th.className = "hint"; th.style.margin = "0 0 8px";
-        th.textContent = "하루 기준 금액이에요. 5명을 넘으면 마지막 증가폭으로 계산하고, ×0.5는 반값으로 잡아요. 모든 현장 공통.";
-        row.appendChild(th);
+        body.appendChild(tg);
+        var th = document.createElement("p"); th.className = "hint"; th.style.margin = "4px 0 0";
+        th.textContent = "하루 금액이에요. 5명 넘으면 마지막 증가폭으로 늘리고, ×0.5는 반값.";
+        body.appendChild(th);
       }else if(mode === "day"){
-        inp.placeholder = "1인 일당 (원) — 모든 현장 공통"; inp.value = cfg.rate || "";
-        inp.addEventListener("input", function(){ var v = vendAll(); v[nm] = v[nm] || {mode: "day"}; v[nm].rate = parseFloat(inp.value) || 0; sj("zw_vend", v); showCost(); renderAnalysis(); });
+        var inp = document.createElement("input"); inp.type = "number"; inp.inputMode = "numeric"; inp.placeholder = "1인 일당 (원)"; inp.value = cfg.rate || "";
+        inp.style.cssText = "width:100%; background:#101214; border:1px solid var(--line); border-radius:7px; color:var(--txt); font-size:15px; padding:8px; font-weight:600;";
+        inp.addEventListener("input", function(){ var v = vendAll(); v[nm] = v[nm] || {}; v[nm].mode = "day"; v[nm].rate = parseFloat(inp.value) || 0; sj("zw_vend", v); });
+        body.appendChild(inp);
       }else{
-        inp.placeholder = "이 현장 도급 금액 (원)"; inp.value = s.lump[nm] || "";
-        inp.addEventListener("input", function(){ var s2 = S(); s2.lump[nm] = parseFloat(inp.value) || 0; saveS(s2); showCost(); renderAnalysis(); });
+        var lp = document.createElement("p"); lp.className = "hint"; lp.style.margin = "0";
+        lp.textContent = "도급 금액은 현장마다 달라서 현장 탭 → 업체 투입에서 넣어요.";
+        body.appendChild(lp);
       }
-      if(mode !== "tier") row.appendChild(inp);
-      var sel = document.createElement("select"); fillSecSelect(sel, s, s.map[nm]);
-      sel.addEventListener("change", function(){ var s2 = S(); if(sel.value) s2.map[nm] = sel.value; else delete s2.map[nm]; saveS(s2); renderAnalysis(); });
-      row.appendChild(sel);
-      showCost(); row.appendChild(cc);
+      row.appendChild(body); row.setAttribute("data-nm", nm);
       el.appendChild(row);
     });
   }
+  function openRow(nm){
+    Array.prototype.forEach.call($("s_vends").children, function(d){ if(d.getAttribute("data-nm") === nm) d.open = true; });
+  }
+  window.__renderRates = renderRates;
 
   function renderExtra(){
     var el = $("z_extra"), s = S(); el.innerHTML = "";
@@ -3405,7 +3643,7 @@
   $("z_bkOut").addEventListener("click", function(){
     var data = {}, i, k;
     for(i = 0; i < localStorage.length; i++){ k = localStorage.key(i); data[k] = localStorage.getItem(k); }
-    var txt = JSON.stringify({app: "field-fab", v: 43, at: new Date().toISOString(), data: data});
+    var txt = JSON.stringify({app: "field-fab", v: 45, at: new Date().toISOString(), data: data});
     var name = "field-fab-백업-" + iso(new Date()).replace(/-/g, "") + ".json";
     var blob = new Blob([txt], {type: "application/json"});
     try{
@@ -3447,7 +3685,9 @@
   function renderAll(keepSites){
     if(!keepSites) fillSites();
     renderImp(); renderEsts(); renderVends(); renderExtra(); renderAnalysis();
+    if(window.__renderPay) window.__renderPay();
   }
+  window.__zSite = curSite;
   window.__renderCost = function(){ renderAll(false); };
   renderAll(false);
 })();
@@ -3456,21 +3696,378 @@
 (function(){
   "use strict";
   function $(id){ return document.getElementById(id); }
-  var pages = {G:$("pageG"), E:$("pageE"), R:$("pageR"), P:$("pageP"), X:$("pageX"), Y:$("pageY"), Z:$("pageZ")}, tabs = {G:$("tabG"), E:$("tabE"), R:$("tabR"), P:$("tabP"), X:$("tabX"), Y:$("tabY"), Z:$("tabZ")};
-  function show(k){
-    Object.keys(pages).forEach(function(x){
-      pages[x].style.display = (x===k) ? "" : "none";
-      tabs[x].classList.toggle("on", x===k);
-    });
-    try{ localStorage.setItem("fab_tab", k); }catch(e){}
+  var DAYS = ["일","월","화","수","목","금","토"];
+  function nf(n){ return Math.round(n || 0).toLocaleString("ko-KR"); }
+  function r1(x){ return Math.round(x * 10) / 10; }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function iso(d){ return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+  function lj(k, d){ try{ var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; }catch(e){ return d; } }
+  function toastQ(m){
+    var t = $("toast"); t.textContent = m; t.classList.add("show");
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove("show"); }, 2400);
   }
-  $("tabG").addEventListener("click", function(){ show("G"); });
-  $("tabE").addEventListener("click", function(){ show("E"); });
+  function kshort(v){
+    var p = v.split("-"), d = new Date(+p[0], +p[1]-1, +p[2]);
+    return (+p[1]) + "." + (+p[2]) + "(" + DAYS[d.getDay()] + ")";
+  }
+  /* 비교용 정규화: 공백 제거, 소문자, 0.35 → 035 */
+  function norm(x){ return String(x || "").toLowerCase().replace(/\s+/g, "").replace(/(^|[^0-9])0\.(\d{1,2})/g, "$10$2"); }
+  function splitTok(tk){
+    tk = (tk || "").trim();
+    var m = tk.match(/^(.*?)\s*(\?|[0-9]+)\s*명(?:\s+([0-9]*\.?[0-9]+))?\s*$/);
+    if(m) return {name: m[1].trim(), n: m[2], g: m[3] || ""};
+    var mg = tk.match(/^(.*?)\s+([01]\.\d)\s*$/);
+    return mg ? {name: mg[1].trim(), n: null, g: mg[2]} : {name: tk, n: null, g: ""};
+  }
+  function tierDay(tier, h){
+    var t = (tier || []).map(function(x){ return +x || 0; });
+    while(t.length && !t[t.length - 1]) t.pop();
+    if(!t.length) return 0;
+    if(h <= t.length) return t[h - 1] || 0;
+    var step = t.length > 1 ? t[t.length - 1] - t[t.length - 2] : t[0];
+    return t[t.length - 1] + step * (h - t.length);
+  }
+  function vendCfg(){
+    var v = lj("zw_vend", {});
+    if(!v["진영보도"]) v["진영보도"] = {mode: "tier", tier: [350000, 690000, 960000, 1230000, 1500000]};
+    return v;
+  }
+
+  /* ── 같은 말 묶음 ── */
+  var SYN = [
+    ["굴삭기","굴착기","포크레인","포클레인","포크"],
+    ["지게차","포크리프트"],
+    ["덤프","덤프트럭"],
+    ["스카이","스카이차"],
+    ["크레인","카고크레인"],
+    ["밥캣","바브캣","스키드로더"]
+  ];
+  function synOf(w){
+    for(var i = 0; i < SYN.length; i++){ if(SYN[i].indexOf(w) >= 0) return SYN[i]; }
+    return [w];
+  }
+
+  /* ── 질문 해석 ── */
+  var NOISE_PRE = /^(알려|보여|찾아|정리해|요약해|들어왔|들어온|들어갔|들어간|왔는|왔던|왔어|했는|했던|했어|됐는|나왔|있었|언제|며칠|몇일|몇번|얼마)/;
+  var NOISE_EQ = {"몇":1,"총":1,"전부":1,"모두":1,"다":1,"좀":1,"그리고":1,"및":1,"와":1,"과":1,"날":1,"날짜":1,"날들":1,"일수":1,"현장":1,"일보":1,
+    "기록":1,"내역":1,"검색":1,"공수":1,"투입":1,"작업한":1,"한":1,"들":1,"건":1,"거":1,"것":1,"중":1,"때":1,"동안":1,"기간":1,"정리":1,"요약":1,"합계":1,"얼마나":1};
+  function parse(q){
+    var now = new Date(), yNow = now.getFullYear(), mNow = now.getMonth() + 1;
+    var t = " " + q.replace(/\s+/g, " ") + " ";
+    var months = [], ranges = [], yr = null, dateNote = [];
+    var ym = t.match(/(20\d{2})\s*년/); if(ym){ yr = +ym[1]; t = t.replace(ym[0], " "); }
+    function yOf(m){ return yr || (m > mNow ? yNow - 1 : yNow); }
+    function pad(n){ return ("0" + n).slice(-2); }
+    function addRange(m1, d1, m2, d2){
+      var a = yOf(m1) + "-" + pad(m1) + "-" + pad(d1), b = yOf(m2) + "-" + pad(m2) + "-" + pad(d2);
+      if(b < a){ var y2 = yOf(m2) + 1; b = y2 + "-" + pad(m2) + "-" + pad(d2); }
+      ranges.push([a, b]);
+      dateNote.push(m1 + "/" + d1 + (a === b ? "" : "~" + m2 + "/" + d2));
+    }
+    /* 상대 표현 */
+    function shift(days){ var d = new Date(now); d.setDate(d.getDate() + days); return d; }
+    if(/오늘/.test(t)){ ranges.push([iso(now), iso(now)]); dateNote.push("오늘"); t = t.replace(/오늘/g, " "); }
+    if(/어제/.test(t)){ var yd = iso(shift(-1)); ranges.push([yd, yd]); dateNote.push("어제"); t = t.replace(/어제/g, " "); }
+    if(/(이번|금)\s*주/.test(t)){ var w0 = shift(-((now.getDay() + 6) % 7)); ranges.push([iso(w0), iso(now)]); dateNote.push("이번 주"); t = t.replace(/(이번|금)\s*주/g, " "); }
+    if(/지난\s*주/.test(t)){ var w1 = shift(-((now.getDay() + 6) % 7) - 7), w2 = new Date(w1); w2.setDate(w2.getDate() + 6); ranges.push([iso(w1), iso(w2)]); dateNote.push("지난주"); t = t.replace(/지난\s*주/g, " "); }
+    if(/(이번|금)\s*달/.test(t)){ months.push(yNow + "-" + pad(mNow)); t = t.replace(/(이번|금)\s*달/g, " "); }
+    if(/지난\s*달/.test(t)){ var pm = mNow === 1 ? 12 : mNow - 1; months.push((mNow === 1 ? yNow - 1 : yNow) + "-" + pad(pm)); t = t.replace(/지난\s*달/g, " "); }
+    if(/올해/.test(t)){ ranges.push([yNow + "-01-01", yNow + "-12-31"]); dateNote.push("올해"); t = t.replace(/올해/g, " "); }
+    /* 날짜 범위: 10월 1일~15일, 10/1~10/15, 9월 28일부터 10월 3일까지 */
+    t = t.replace(/(\d{1,2})\s*(?:월|\/|\.)\s*(\d{1,2})\s*일?\s*(?:~|-|부터|에서)\s*(?:(\d{1,2})\s*(?:월|\/|\.)\s*)?(\d{1,2})\s*일?\s*(?:까지)?/g,
+      function(_, m1, d1, m2, d2){ addRange(+m1, +d1, +(m2 || m1), +d2); return " "; });
+    /* 하루: 10월 3일, 10/3 */
+    t = t.replace(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/g, function(_, m, d){ addRange(+m, +d, +m, +d); return " "; });
+    t = t.replace(/(^|\s)(\d{1,2})\/(\d{1,2})(?=\s|$)/g, function(_, sp, m, d){ addRange(+m, +d, +m, +d); return " "; });
+    /* 달: 9~10월, 9,10월, 9월 10월 */
+    t = t.replace(/(\d{1,2})\s*월?\s*~\s*(\d{1,2})\s*월/g, function(_, a, b){
+      for(var m = +a; m !== +b + 1 && months.length < 13; m = m % 12 + 1) months.push(yOf(m) + "-" + pad(m));
+      return " "; });
+    t = t.replace(/(\d{1,2})\s*,\s*(?=\d{1,2}\s*월)/g, "$1월 ");
+    t = t.replace(/(\d{1,2})\s*월/g, function(_, m){ m = +m; if(m >= 1 && m <= 12) months.push(yOf(m) + "-" + pad(m)); return " "; });
+
+    /* 남은 말 → 검색어 */
+    var terms = [];
+    var corpus = norm(loadLog().map(function(e){ return e.t + "|" + (e.blocks || []).map(function(b){ return [b.site, b.crew, b.equip, b.work, b.mat].join("|"); }).join("|"); }).join("|"));
+    t.split(/[\s,·]+/).forEach(function(w){
+      w = w.replace(/[?!.~"'()]/g, "").trim();
+      if(!w) return;
+      /* 조사 떼기: 원래 말이 기록에 있으면 그대로 둔다 (진영보도의 '도' 보호) */
+      if(corpus.indexOf(norm(w)) < 0){
+        var w2 = w.replace(/(에서는|에서|에는|에도|에|의|을|를|랑|이랑|하고|으로|로|까지|부터|은|는|이|가|도|만)$/, "");
+        if(w2.length >= 2 || /^\d+$/.test(w2)) w = w2;
+      }
+      if(NOISE_PRE.test(w) || NOISE_EQ[w]) return;
+      if(w.length < 2 && !/\d/.test(w)) return;
+      /* 035굴삭기 → 035 + 굴삭기 */
+      var sp = /^0\.?\d{1,2}w?$/i.test(w) ? null : (w.match(/^(0\.?\d{1,2})(w?)(\D.*)$/i) || w.match(/^(\D.*?)(0\.?\d{1,2})(w?)$/i));
+      var parts = [w];
+      if(sp){ parts = /^0/.test(sp[1]) ? [sp[1], sp[3]] : [sp[1], sp[2]]; }
+      parts.forEach(function(x){
+        x = x.trim(); if(!x) return;
+        if(/^0\.?\d{1,2}w?$/i.test(x)){ terms.push({spec: norm(x).replace(/w$/, ""), label: x}); return; }
+        if(/^\d+$/.test(x) && x.length <= 2) return;
+        if(terms.some(function(y){ return y.label === x; })) return;
+        terms.push({words: synOf(x), label: x});
+      });
+    });
+    return {months: months, ranges: ranges, terms: terms, dateNote: dateNote};
+  }
+  function termHit(term, hay){
+    if(term.spec) return new RegExp("(^|[^0-9])" + term.spec + "(?![0-9])").test(hay);
+    return term.words.some(function(w){ return hay.indexOf(norm(w)) >= 0; });
+  }
+  function dateOk(d, P){
+    if(!P.months.length && !P.ranges.length) return true;
+    if(P.months.indexOf(d.slice(0, 7)) >= 0) return true;
+    return P.ranges.some(function(r){ return d >= r[0] && d <= r[1]; });
+  }
+
+  /* ── 검색 실행 ── */
+  function loadLog(){ return lj("rb_log", []).filter(function(e){ return e && e.d; }); }
+  function blocksOf(e){ return (e.blocks && e.blocks.length) ? e.blocks : [{site: "", crew: "", equip: "", work: e.t || "", mat: ""}]; }
+  function run(q){
+    var P = parse(q), out = [];
+    loadLog().forEach(function(e){
+      if(!dateOk(e.d, P)) return;
+      var hitBlocks = blocksOf(e).filter(function(b){
+        var hay = norm([b.site, b.crew, b.equip, b.work, b.mat].join("|"));
+        return P.terms.every(function(tm){ return termHit(tm, hay); });
+      });
+      if(P.terms.length && !hitBlocks.length) return;
+      out.push({e: e, blocks: P.terms.length ? hitBlocks : blocksOf(e)});
+    });
+    out.sort(function(a, b){ return a.e.d < b.e.d ? -1 : 1; });
+    return {P: P, hits: out};
+  }
+  /* 어느 칸에서 찾았는지 한 줄 */
+  function hitLine(b, P){
+    if(!P.terms.length) return b.work || "";
+    var parts = [];
+    [["equip","장비"],["crew","인원"],["work","작업"],["mat","자재"]].forEach(function(f){
+      var v = b[f[0]] || ""; if(!v || v === "X") return;
+      var nv = norm(v);
+      if(P.terms.some(function(tm){ return termHit(tm, nv); })) parts.push(f[1] + ": " + v);
+    });
+    if(!parts.length && b.work) parts.push(b.work);
+    return parts.join(" · ");
+  }
+  /* 인원·업체 집계 */
+  function tally(R){
+    var P = R.P, cfgs = vendCfg(), out = {};
+    if(!P.terms.length) return [];
+    R.hits.forEach(function(h){
+      h.blocks.forEach(function(b){
+        (b.crew || "").split(",").forEach(function(tk){
+          var t = splitTok(tk); if(!t.name) return;
+          var nn = norm(t.name);
+          if(!P.terms.some(function(tm){ return !tm.spec && tm.words.some(function(w){ return nn.indexOf(norm(w)) >= 0; }); })) return;
+          var head = (t.n !== null && t.n !== "?") ? parseInt(t.n, 10) : 1, f = t.g ? parseFloat(t.g) : 1;
+          var o = out[t.name] || (out[t.name] = {g: 0, days: {}, amt: 0, priced: true, vendor: t.n !== null});
+          o.g += head * f; o.days[h.e.d] = 1;
+          var c = cfgs[t.name];
+          if(c && c.mode === "tier") o.amt += tierDay(c.tier, head) * f;
+          else if(c && c.mode !== "lump" && +c.rate) o.amt += head * f * c.rate;
+          else o.priced = false;
+        });
+      });
+    });
+    return Object.keys(out).map(function(n){ var o = out[n]; o.name = n; return o; })
+      .sort(function(a, b){ return b.g - a.g; });
+  }
+
+  /* ── 화면 ── */
+  var LAST = null;
+  function qLabel(P){
+    var a = [];
+    if(P.months.length) a.push(P.months.map(function(m){ return +m.slice(5) + "월"; }).join("·"));
+    if(P.dateNote.length) a.push(P.dateNote.join(", "));
+    P.terms.forEach(function(t){ a.push(t.label); });
+    return a.join(" ");
+  }
+  function renderHow(P){
+    var el = $("q_how"), a = [];
+    if(P.months.length || P.dateNote.length) a.push("기간 <b>" + esc(qLabel({months: P.months, dateNote: P.dateNote, terms: []})) + "</b>");
+    else a.push("기간 <b>전체</b>");
+    P.terms.forEach(function(t){
+      if(t.spec) a.push("<b>" + esc(t.label) + "</b>" + (t.spec !== t.label ? "" : "") + " (0." + esc(t.spec.slice(1)) + " 포함)");
+      else a.push("<b>" + esc(t.label) + "</b>" + (t.words.length > 1 ? " (" + esc(t.words.filter(function(w){ return w !== t.label; }).join("·")) + " 포함)" : ""));
+    });
+    el.innerHTML = a.join(" · ");
+  }
+  function rowEl(e, blocks, P){
+    var row = document.createElement("div"); row.className = "qr";
+    var btn = document.createElement("button"); btn.type = "button";
+    var sites = blocks.map(function(b){ return b.site; }).filter(Boolean).join(", ");
+    var line = blocks.map(function(b){ return hitLine(b, P); }).filter(Boolean).join(" / ");
+    btn.innerHTML = "<b>" + kshort(e.d) + "</b><span>" + esc(sites) + "</span>" + (line ? "<i>" + esc(line) + "</i>" : "");
+    btn.addEventListener("click", function(){ row.classList.toggle("open"); });
+    var dd = document.createElement("div"); dd.className = "qd";
+    var pre = document.createElement("pre"); pre.textContent = e.t || "";
+    var bt = document.createElement("div");
+    var c = document.createElement("button"); c.type = "button"; c.textContent = "이 일보 복사";
+    c.addEventListener("click", function(){ copyText(e.t || "", "복사 완료"); });
+    var l = document.createElement("button"); l.type = "button"; l.textContent = "일보로 불러오기";
+    l.addEventListener("click", function(){
+      if(!window.__fillReport) return;
+      window.__fillReport(e.blocks || []);
+      if(window.__showTab) window.__showTab("R");
+    });
+    bt.appendChild(c); bt.appendChild(l);
+    dd.appendChild(pre); dd.appendChild(bt);
+    row.appendChild(btn); row.appendChild(dd);
+    return row;
+  }
+  function renderChips(){
+    var el = $("q_chips"); el.innerHTML = "";
+    if($("q_in").value.trim()) return;
+    var rec = lj("q_recent", []);
+    var ex = ["이번달 진영보도", "지난주", "10월 1일~15일", "9월,10월 매향리 035 굴삭기"];
+    (rec.length ? rec : ex).slice(0, 6).forEach(function(q){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = q;
+      b.addEventListener("click", function(){ $("q_in").value = q; doSearch(true); });
+      el.appendChild(b);
+    });
+  }
+  function remember(q){
+    var rec = lj("q_recent", []).filter(function(x){ return x !== q; });
+    rec.unshift(q); try{ localStorage.setItem("q_recent", JSON.stringify(rec.slice(0, 6))); }catch(e){}
+  }
+  function doSearch(save){
+    var q = $("q_in").value.trim();
+    var list = $("q_list"), sum = $("q_sumBox");
+    list.innerHTML = ""; sum.innerHTML = "";
+    renderChips();
+    if(!q){
+      LAST = null; $("q_how").innerHTML = ""; $("q_bar").style.display = "none";
+      $("q_listTitle").textContent = "최근 일보";
+      var log = loadLog().slice(-10).reverse();
+      if(!log.length){ list.innerHTML = '<p class="hint" style="margin:0;">복사·공유한 일보가 여기 쌓이고 검색돼요. 예전 일보는 ⚙ → 예전 일보 가져오기로 넣으세요.</p>'; return; }
+      log.forEach(function(e){ list.appendChild(rowEl(e, blocksOf(e), {terms: []})); });
+      return;
+    }
+    if(save) remember(q);
+    var R = run(q); LAST = R;
+    renderHow(R.P);
+    $("q_bar").style.display = R.hits.length ? "" : "none";
+    var sites = {};
+    R.hits.forEach(function(h){ h.blocks.forEach(function(b){ if(b.site) sites[b.site] = 1; }); });
+    var T = tally(R);
+    var box = document.createElement("div"); box.className = "qsum";
+    var h = '<span class="big">' + R.hits.length + "일</span>" + (Object.keys(sites).length ? " · 현장 " + Object.keys(sites).length + "곳" : "");
+    if(R.hits.length) h += "<br><span style='color:var(--sub); font-size:12.5px;'>" + kshort(R.hits[0].e.d) + " ~ " + kshort(R.hits[R.hits.length - 1].e.d) + "</span>";
+    T.forEach(function(o){
+      h += '<div class="v"><b>' + esc(o.name) + "</b><span>" + Object.keys(o.days).length + "일 · " + r1(o.g) + "공수"
+        + (o.vendor || o.amt ? (o.priced && o.amt ? " · " + nf(o.amt) + "원" : " · 단가 미입력") : "") + "</span></div>";
+    });
+    box.innerHTML = h; sum.appendChild(box);
+    $("q_listTitle").textContent = R.hits.length ? "날짜별" : "결과";
+    if(!R.hits.length){
+      list.innerHTML = '<p class="hint" style="margin:0;">찾은 일보가 없어요. 단어를 줄이거나(예: "035"만), 기간을 넓혀보세요.</p>';
+      return;
+    }
+    R.hits.slice().reverse().forEach(function(hh){ list.appendChild(rowEl(hh.e, hh.blocks, R.P)); });
+  }
+
+  /* ── 내보내기 ── */
+  function resultText(){
+    if(!LAST) return "";
+    var R = LAST, T = tally(R);
+    var t = "[" + qLabel(R.P) + "] 총 " + R.hits.length + "일";
+    T.forEach(function(o){
+      t += "\n" + o.name + " " + Object.keys(o.days).length + "일 " + r1(o.g) + "공수" + (o.priced && o.amt ? " " + nf(o.amt) + "원" : "");
+    });
+    t += "\n";
+    R.hits.forEach(function(h){
+      var sites = h.blocks.map(function(b){ return b.site; }).filter(Boolean).join(", ");
+      var line = h.blocks.map(function(b){ return hitLine(b, R.P); }).filter(Boolean).join(" / ");
+      t += "\n- " + kshort(h.e.d) + " " + sites + (line ? " · " + line : "");
+    });
+    return t;
+  }
+  function copyText(t, ok){
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ toastQ(ok); }, function(){ toastQ("복사 실패"); });
+    else toastQ("복사 미지원");
+  }
+  function sendFile(text, name, mime, okMsg){
+    var blob = new Blob([text], {type: mime});
+    try{
+      var f = new File([blob], name, {type: mime});
+      if(navigator.canShare && navigator.canShare({files: [f]})){ navigator.share({files: [f]}).catch(function(){}); toastQ(okMsg); return; }
+    }catch(e){}
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    toastQ(okMsg);
+  }
+  function icsEsc(s){ return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  $("q_copy").addEventListener("click", function(){ var t = resultText(); if(t) copyText(t, "검색 결과 복사"); });
+  $("q_share").addEventListener("click", function(){
+    var t = resultText(); if(!t) return;
+    if(navigator.share) navigator.share({text: t}).catch(function(){}); else copyText(t, "공유 미지원 — 복사했어요");
+  });
+  $("q_more").addEventListener("click", function(){ if(LAST) $("q_sheet").style.display = ""; });
+  $("q_close").addEventListener("click", function(){ $("q_sheet").style.display = "none"; });
+  $("q_sheet").addEventListener("click", function(e){ if(e.target === this) this.style.display = "none"; });
+  $("q_md").addEventListener("click", function(){
+    if(!LAST) return;
+    var body = "# " + qLabel(LAST.P) + " (" + LAST.hits.length + "일)\n\n" + LAST.hits.map(function(h){ return h.e.t || ""; }).join("\n\n---\n\n") + "\n";
+    sendFile(body, "일보검색_" + iso(new Date()).replace(/-/g, "") + ".md", "text/markdown", "파일 저장");
+    $("q_sheet").style.display = "none";
+  });
+  $("q_ics").addEventListener("click", function(){
+    if(!LAST) return;
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    var ev = LAST.hits.map(function(h, i){
+      var e = h.e, dt = e.d.replace(/-/g, "");
+      var sites = (e.blocks || []).map(function(b){ return b.site; }).filter(Boolean);
+      var title = sites.length ? sites[0] + (sites.length > 1 ? " 외 " + (sites.length - 1) : "") : "작업일보";
+      return ["BEGIN:VEVENT", "UID:fieldfab-" + dt + "-q" + i + "@field-fab", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + dt,
+        "SUMMARY:" + icsEsc(title), "DESCRIPTION:" + icsEsc(e.t || ""), "TRANSP:TRANSPARENT", "END:VEVENT"].join("\r\n");
+    });
+    var text = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//field-fab//KO"].concat(ev).concat(["END:VCALENDAR"]).join("\r\n");
+    sendFile(text, "일보달력_" + iso(new Date()).replace(/-/g, "") + ".ics", "text/calendar", ev.length + "일치 — 캘린더 앱을 고르면 한 번에 들어가요");
+    $("q_sheet").style.display = "none";
+  });
+
+  var tm = null;
+  $("q_in").addEventListener("input", function(){ clearTimeout(tm); tm = setTimeout(function(){ doSearch(false); }, 300); });
+  $("q_in").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); this.blur(); doSearch(true); } });
+  $("q_go").addEventListener("click", function(){ $("q_in").blur(); doSearch(true); });
+  window.__qParse = parse; window.__qRun = run; /* 테스트용 */
+  window.__renderSearch = function(){ doSearch(false); };
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  var pages = {R:$("pageR"), P:$("pageP"), Q:$("pageQ"), Z:$("pageZ"), X:$("pageX"), G:$("pageG"), E:$("pageE"), S:$("pageS")};
+  var TOOL = {Z:1, X:1, G:1, E:1};
+  var cur = "R";
+  function show(k){
+    if(!pages[k]) k = "R";
+    if(k !== "S") cur = k;
+    Object.keys(pages).forEach(function(x){ pages[x].style.display = (x===k) ? "" : "none"; });
+    $("tabR").classList.toggle("on", k==="R");
+    $("tabP").classList.toggle("on", k==="P");
+    $("tabQ").classList.toggle("on", k==="Q");
+    $("tabT").classList.toggle("on", !!TOOL[k]);
+    $("tabS").classList.toggle("on", k==="S");
+    $("toolSeg").style.display = TOOL[k] ? "" : "none";
+    ["Z","X","G","E"].forEach(function(x){ $("tab"+x).classList.toggle("on", x===k); });
+    if(TOOL[k]){ try{ localStorage.setItem("fab_tool", k); }catch(e){} }
+    if(k==="Z"){ if(window.__renderCost) window.__renderCost(); }
+    if(k==="S"){ if(window.__renderRates) window.__renderRates(); }
+    if(k==="Q"){ if(window.__renderSearch) window.__renderSearch(); }
+    window.scrollTo(0, 0);
+  }
   $("tabR").addEventListener("click", function(){ show("R"); });
   $("tabP").addEventListener("click", function(){ show("P"); });
-  $("tabX").addEventListener("click", function(){ show("X"); });
-  $("tabY").addEventListener("click", function(){ show("Y"); if(window.__renderPay) window.__renderPay(); });
-  $("tabZ").addEventListener("click", function(){ show("Z"); if(window.__renderCost) window.__renderCost(); });
+  $("tabQ").addEventListener("click", function(){ show("Q"); });
+  $("tabT").addEventListener("click", function(){ var t = "Z"; try{ t = localStorage.getItem("fab_tool") || "Z"; }catch(e){} show(t); });
+  ["Z","X","G","E"].forEach(function(x){ $("tab"+x).addEventListener("click", function(){ show(x); }); });
+  $("tabS").addEventListener("click", function(){ show(pages.S.style.display === "none" ? "S" : cur); });
+  window.__showTab = show;
 
   /* 현장명·회사명 두 탭 동기화 */
   function link(a, b){
@@ -3489,8 +4086,7 @@
   }
   persist(gS, "fab_site"); persist(gC, "fab_co");
 
-  var t=null; try{ t = localStorage.getItem("fab_tab"); }catch(e){}
-  show(t === "E" || t === "R" || t === "P" || t === "X" || t === "Y" || t === "Z" ? t : "G");
+  show("R");  /* 항상 작업일보부터 */
 })();
 </script>
 </body>
