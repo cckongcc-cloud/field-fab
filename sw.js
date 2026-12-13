@@ -1,4 +1,4 @@
-const ROOT=self.registration.scope, CACHE='field-fab-v48-'+ROOT, INDEX=new URL('index.html',ROOT).href;
+const ROOT=self.registration.scope, CACHE='field-fab-v49-'+ROOT, INDEX=new URL('index.html',ROOT).href;
 const ASSETS=['index.html','manifest.json','icon-192.png','icon-512.png'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('field-fab-v')&&k.endsWith(ROOT)&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
