@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>현장 도구 | v49</title>
+<link rel="manifest" href="manifest.json?v=50">
+<link rel="icon" type="image/png" href="icon-192.png?v=50">
+<link rel="apple-touch-icon" href="icon-192.png?v=50">
+<title>현장 도구 | v50</title>
 <style>
 :root{
     --bg:#16181B; --panel:#1F2226; --line:#34383D; --txt:#E8E6E1; --sub:#9AA0A6;
@@ -363,7 +363,7 @@ details.fold{padding:0}details.fold > summary{font-size:15px;padding:16px;gap:8p
 <body>
 
 <aside class="app-nav" aria-label="주 메뉴">
-<header class="brand"><div class="brand-mark"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l7-12 7 12zM9 16l3-5 3 5"/></svg></div><div class="tt"><h1>현장 도구</h1><p>FIELD WORKSPACE <span class="version">v49</span></p></div><div class="head-controls"><button id="uiTheme" type="button" class="theme-button" aria-label="어두운 화면으로 전환" title="화면 테마 전환"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a8 8 0 0 1-11-11 9 9 0 1 0 11 11z"/></svg></button><button id="tabS" type="button" class="gear" aria-label="설정"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor"/><circle cx="15" cy="17" r="2.5" fill="currentColor"/></svg><span>설정</span></button></div></header>
+<header class="brand"><div class="brand-mark"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l7-12 7 12zM9 16l3-5 3 5"/></svg></div><div class="tt"><h1>현장 도구</h1><p>FIELD WORKSPACE <span class="version">v50</span></p></div><div class="head-controls"><button id="uiTheme" type="button" class="theme-button" aria-label="어두운 화면으로 전환" title="화면 테마 전환"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a8 8 0 0 1-11-11 9 9 0 1 0 11 11z"/></svg></button><button id="tabS" type="button" class="gear" aria-label="설정"><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor"/><circle cx="15" cy="17" r="2.5" fill="currentColor"/></svg><span>설정</span></button></div></header>
 <div class="nav-caption">현장 업무</div><nav class="tabs" aria-label="현장 업무"><button id="tabR" type="button" ><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H6a2 2 0 0 0-2 2v13h16V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8 12h8M8 16h8"/></svg><span>작업일보</span></button><button id="tabP" type="button" ><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 9h6M9 13h6M9 17h3"/></svg><span>영수증</span></button><button id="tabZ" type="button" ><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-7h6v7M9 10h.01M15 10h.01"/></svg><span>현장 관리</span></button><button id="tabQ" type="button" ><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>검색</span></button><button id="tabT" type="button" ><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>도구</span></button></nav>
 <div id="toolSeg" class="seg" style="display:none;"><div class="nav-caption">제작 · 견적</div><button id="tabX" type="button" ><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM12 8v8M8 12h8"/></svg><span>추가공정</span></button><button id="tabG" type="button" ><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 4v16m5-16v16m5-16v16M3 12h18"/></svg><span>그레이팅</span></button><button id="tabE" type="button" ><svg class="ui-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h5v13h12v5H4z"/></svg><span>철제엣지</span></button></div>
 <div class="nav-foot"><span class="local-dot"></span> 기기 내 데이터 저장<br><small>설정에서 정기적으로 백업하세요.</small></div></aside>
@@ -2319,7 +2319,7 @@ details.fold{padding:0}details.fold > summary{font-size:15px;padding:16px;gap:8p
     sendFile(ics.text, ics.name, "text/calendar", "저장됨 — 파일을 탭하면 캘린더에 추가돼요");
   });
 
-  function finalize(){ VSET = null; learn(); savePlan(); saveReport(); saveLog(); renderChips(); renderLog(); renderMonth(); renderSummary(); }
+  function finalize(){ VSET = null; learn(); savePlan(); saveReport(); saveLog(); renderChips(); renderLog(); renderMonth(); renderSummary(); if(rMode==="full"&&window.__fw50ReportSaved)window.__fw50ReportSaved(); }
 
   function toastR(m){
     var t = document.getElementById("toast");
@@ -3461,12 +3461,13 @@ details.fold{padding:0}details.fold > summary{font-size:15px;padding:16px;gap:8p
   function renderAnalysis(){
     var A = analyze(), s = A.s, total = A.vTot + A.xTot;
     var el = $("z_sum");
+    var reviewCount=window.__fw50Audit?window.__fw50Audit(curSite(),A).pending.length:0;
     if(!s.ests.length && !total){ el.innerHTML = "아래 <b>견적서</b>에서 엑셀을 불러오면 견적 대비 투입이 여기 나와요."; $("z_secs").innerHTML = ""; return; }
     var pct = A.sale ? Math.round(total / A.sale * 100) : 0;
     var h = (A.sale ? "견적 합계 <b>" + nf(A.sale) + "원</b> (VAT 별도)<br>" : "")
       + "실투입 <b>" + nf(total) + "원</b>" + (A.sale ? " · " + pct + "%" : "")
       + "<br><span style='color:var(--sub); font-size:12.5px;'>업체 " + nf(A.vTot) + " + 기타 " + nf(A.xTot) + "</span>"
-      + (A.sale ? "<br>남은 금액 <b>" + nf(A.sale - total) + "원</b>" : "");
+      + (A.sale && !reviewCount ? "<br>견적 − 기록 원가 <b>" + nf(A.sale - total) + "원</b> (최종 차익 아님)" : "") + (reviewCount ? "<br><span class=\"warn\">원가 확인 필요 "+reviewCount+"건 — 미확인 비용은 집계에서 빠져 있습니다. 홈의 확인 필요에서 검토하세요.</span>" : "");
     if(A.noRate.length) h += '<br><span class="warn">단가 미입력: ' + esc(A.noRate.join(", ")) + " — 금액에서 빠져 있어요</span>";
     if(A.missDays) h += '<br><span class="warn">인원 미기재 ' + A.missDays + "건은 1명으로 계산했어요</span>";
     if(A.unmapped && s.ests.length) h += '<br><span class="warn">공종 미연결 투입 ' + nf(A.unmapped) + "원 — 업체 투입에서 공종을 고르세요</span>";
@@ -3649,9 +3650,10 @@ details.fold{padding:0}details.fold > summary{font-size:15px;padding:16px;gap:8p
   /* ── 현황 텍스트 ── */
   function buildText(){
     var A = analyze(), s = A.s, total = A.vTot + A.xTot;
+    var reviewCount=window.__fw50Audit?window.__fw50Audit(curSite(),A).pending.length:0;
     if(!s.ests.length && !total) return "";
     var t = "[" + curSite() + " 원가 현황]\n견적 " + nf(A.sale) + "원 (VAT 별도)\n실투입 " + nf(total) + "원" + (A.sale ? " (" + Math.round(total / A.sale * 100) + "%)" : "")
-      + "\n - 업체 " + nf(A.vTot) + " / 기타 " + nf(A.xTot) + (A.sale ? "\n남은 금액 " + nf(A.sale - total) + "원" : "");
+      + "\n - 업체 " + nf(A.vTot) + " / 기타 " + nf(A.xTot) + (A.sale && !reviewCount ? "\n견적 − 기록 원가 " + nf(A.sale - total) + "원 (최종 차익 아님)" : "") + (reviewCount ? "\n원가 확인 필요 "+reviewCount+"건 — 차익 미확정" : "");
     var secLines = [];
     A.secs.forEach(function(z){
       if(z.x.oh) return; var sp = A.spent[z.id] || 0; if(!sp && !z.x.amt) return;
@@ -4172,7 +4174,7 @@ sect('receipt',card('영수증 문자 인식 (OCR)',`<p class="fwmuted">최초 �
 const on=(id,fn,event='click')=>$(id).addEventListener(event,fn), set=(id,v)=>{$(id).value=v??''}, fill=(id,v)=>{set(id,v);$(id).dispatchEvent(new Event('input',{bubbles:true}));$(id).dispatchEvent(new Event('change',{bubbles:true}))};
 function requireSite(){if(!data.site){msg('홈에서 현장을 먼저 선택하거나 등록하세요.');return false}return true;}
 const oldShow=window.__showTab, oldUI=window.__uiPage;window.__uiPage=k=>{panel.hidden=true;home.classList.remove('on');oldUI(k)};
-function show(v){view=v;panel.hidden=false;document.querySelectorAll('.workspace > [id^="page"]').forEach(e=>e.style.display='none');document.querySelectorAll('.app-nav button').forEach(b=>{b.classList.remove('on');b.removeAttribute('aria-current')});$('toolSeg').style.display='none';home.classList.add('on');home.setAttribute('aria-current','page');document.body.dataset.page='H';$('uiEyebrow').textContent='FIELD / WORKSPACE';$('uiTitle').textContent=({home:'오늘의 현장',measure:'실측 계산',schedule:'공정 및 일정',note:'현장 메모',photo:'현장 사진',voice:'음성 일보',receipt:'영수증 인식',overview:'공정률 · 수익률',sheet:'사진대지',order:'자재 발주서',plan:'도면 실측 기록',jarvis:'JARVIS 업무 비서',cloud:'클라우드 백업'})[v];$('uiDescription').textContent='현장별 기록 · 기기 내 저장';$('fwBack').hidden=v==='home';panel.querySelectorAll('.fwsection').forEach(e=>e.classList.toggle('active',e.id==='fw_'+v));$('fwContext').textContent=data.site||'현장 미선택';msg('');refresh();window.scrollTo(0,0)}
+function show(v){view=v;panel.hidden=false;document.querySelectorAll('.workspace > [id^="page"]').forEach(e=>e.style.display='none');document.querySelectorAll('.app-nav button').forEach(b=>{b.classList.remove('on');b.removeAttribute('aria-current')});$('toolSeg').style.display='none';home.classList.add('on');home.setAttribute('aria-current','page');document.body.dataset.page='H';$('uiEyebrow').textContent='FIELD / WORKSPACE';$('uiTitle').textContent=({home:'오늘의 현장',measure:'실측 계산',schedule:'공정 및 일정',note:'현장 메모',photo:'현장 사진',voice:'음성 일보',receipt:'영수증 인식',overview:'공정률 · 수익률',sheet:'사진대지',order:'자재 발주서',plan:'도면 실측 기록',jarvis:'JARVIS 업무 비서',cloud:'클라우드 백업',audit:'원가 확인 필요'})[v];$('uiDescription').textContent='현장별 기록 · 기기 내 저장';$('fwBack').hidden=v==='home';panel.querySelectorAll('.fwsection').forEach(e=>e.classList.toggle('active',e.id==='fw_'+v));$('fwContext').textContent=data.site||'현장 미선택';msg('');refresh();window.scrollTo(0,0)}
 function go(v){if(['report','cost','tools'].includes(v)){if(v==='report'){oldShow('R');if(data.site&&!$('r_site').value)fill('r_site',data.site)}else if(v==='cost'){oldShow('Z');if(data.site){let sel=$('z_siteSel');if([...sel.options].some(o=>o.value===data.site)){fill('z_siteSel',data.site)}else{set('z_siteNew',data.site);msg('현장 관리 화면에서 Enter로 등록하세요.')}}}else oldShow('X');return}show(v)}
 function filtered(k){return data[k].filter(x=>!data.site||x.site===data.site)}
 function item(text,sub,actions=''){return `<div class="fwitem"><strong>${esc(text)}</strong><div class="fwmuted">${esc(sub)}</div>${actions?'<div class="fwrow" style="margin-top:7px">'+actions+'</div>':''}</div>`}
@@ -4208,7 +4210,7 @@ on('fwOCRRun',async()=>{if(ocrBusy)return;if(!ocrFile){msg('영수증 사진을 
 function receipt(){if(!requireSite())return null;let r={id:uid(),site:data.site,vendor:$('fwOCRVendor').value.trim(),date:$('fwOCRDate').value,amount:Number($('fwOCRAmount').value),memo:$('fwOCRMemo').value.trim()};if(!r.vendor||!r.date||!Number.isSafeInteger(r.amount)||r.amount<=0){msg('업체명, 날짜, 양의 정수 금액을 확인하세요.');return null}return r}
 on('fwOCRSave',()=>{let r=receipt();if(!r)return;if(data.receipts.some(x=>x.site===r.site&&x.vendor===r.vendor&&x.date===r.date&&x.amount===r.amount)&&!confirm('같은 업체·날짜·금액의 기록이 있습니다. 추가할까요?'))return;data.receipts.push(r);if(persist()){refresh();msg('영수증 기록 저장 완료. 원가에는 아직 반영되지 않았습니다.')}});on('fwOCRCost',()=>{let r=receipt();if(!r)return;oldShow('Z');let s=$('z_siteSel');if(![...s.options].some(o=>o.value===r.site)){set('z_siteNew',r.site);$('z_siteNew').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}if([...s.options].some(o=>o.value===r.site))fill('z_siteSel',r.site);else{alert('현장 관리에 현장 등록 후 다시 시도하세요.');return}fill('z_exD',r.date);fill('z_exA',r.amount);fill('z_exM',r.vendor+(r.memo?' · '+r.memo:''));$('z_exA').scrollIntoView({block:'center'});alert('원가에 저장하기 전 공종과 금액을 확인하고 비용 추가 버튼을 누르세요.')});
 function download(t,name){let u=URL.createObjectURL(new Blob([t],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500)}const allowed=k=>/^(rb_|rb47_|zw_|xw_|yw_|fab_|ui_v46_|q_recent$|fw48_data$)/.test(k);
-on('fwBackup',async()=>{try{let keys={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(allowed(k))keys[k]=localStorage.getItem(k)}let photos=await dbOp('getAll');download(JSON.stringify({app:'field-fab',v:49,at:new Date().toISOString(),data:keys,photos}),'field-fab-v49-'+date()+'.json');msg('백업 파일 생성 완료. 안전한 곳에 보관하세요.')}catch{msg('백업 실패. 기존 설정의 백업으로 텍스트 기록을 먼저 보관하세요.')}});on('fwRestore',()=>$('fwBackupFile').click());on('fwBackupFile',async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let b=JSON.parse(await f.text());if(b.app!=='field-fab'||!b.data||typeof b.data!=='object'||Array.isArray(b.data))throw Error();let entries=Object.entries(b.data).filter(([k,v])=>allowed(k)&&typeof v==='string'),photos=b.photos||[];if(!Array.isArray(photos)||photos.some(p=>!p||typeof p.id!=='string'||typeof p.site!=='string'||typeof p.date!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)))throw Error();if(!confirm('백업의 동일한 저장 항목 및 사진 ID를 덮어씁니다. 먼저 현재 백업을 보관했나요?'))return;let prev=entries.map(([k])=>[k,localStorage.getItem(k)]);try{for(let [k,v] of entries)localStorage.setItem(k,v);let d=await db();await new Promise((res,rej)=>{let tx=d.transaction('photos','readwrite');for(let p of photos)tx.objectStore('photos').put(p);tx.oncomplete=res;tx.onerror=rej;tx.onabort=rej})}catch(err){for(let [k,v] of prev){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}throw err}alert('복원 완료. 앱을 다시 열겠습니다.');location.reload()}catch{msg('복원 실패. 백업 형식 및 저장 공간을 확인하세요.')}},'change');
+on('fwBackup',async()=>{try{let keys={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(allowed(k))keys[k]=localStorage.getItem(k)}let photos=await dbOp('getAll');download(JSON.stringify({app:'field-fab',v:50,at:new Date().toISOString(),data:keys,photos}),'field-fab-v50-'+date()+'.json');msg('백업 파일 생성 완료. 안전한 곳에 보관하세요.')}catch{msg('백업 실패. 기존 설정의 백업으로 텍스트 기록을 먼저 보관하세요.')}});on('fwRestore',()=>$('fwBackupFile').click());on('fwBackupFile',async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let b=JSON.parse(await f.text());if(b.app!=='field-fab'||!b.data||typeof b.data!=='object'||Array.isArray(b.data))throw Error();let entries=Object.entries(b.data).filter(([k,v])=>allowed(k)&&typeof v==='string'),photos=b.photos||[];if(!Array.isArray(photos)||photos.some(p=>!p||typeof p.id!=='string'||typeof p.site!=='string'||typeof p.date!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)))throw Error();if(!confirm('백업의 동일한 저장 항목 및 사진 ID를 덮어씁니다. 먼저 현재 백업을 보관했나요?'))return;let prev=entries.map(([k])=>[k,localStorage.getItem(k)]);try{for(let [k,v] of entries)localStorage.setItem(k,v);let d=await db();await new Promise((res,rej)=>{let tx=d.transaction('photos','readwrite');for(let p of photos)tx.objectStore('photos').put(p);tx.oncomplete=res;tx.onerror=rej;tx.onabort=rej})}catch(err){for(let [k,v] of prev){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}throw err}alert('복원 완료. 앱을 다시 열겠습니다.');location.reload()}catch{msg('복원 실패. 백업 형식 및 저장 공간을 확인하세요.')}},'change');
 (function extension(){
   'use strict';
   const V=id=>$(id).value.trim(), B=(id,label,p=false)=>button('v49'+id,label,p), F=(id,label,t='text',a='')=>field('v49'+id,label,t,a), A=(id,label)=>area('v49'+id,label), el=id=>$('v49'+id), ev=(id,fn,type='click')=>el(id).addEventListener(type,fn), val=(id,v)=>el(id).value=v??'', status=msg;
@@ -4240,8 +4242,8 @@ on('fwBackup',async()=>{try{let keys={};for(let i=0;i<localStorage.length;i++){l
   function finRender(){
     const a=financial(data.site), raw=(data.v49Budget||{})[data.site];val('Remaining',raw??'');
     if(!a){el('Financial').textContent='현장을 선택하세요. 원가 기록이 없거나 읽을 수 없습니다.';el('FinSections').textContent='';return}
-    const m=metrics(a,raw===undefined||raw===null||raw===''?null:Number(raw));
-    el('Financial').textContent=['견적 합계 (VAT 별도) '+(m.sale?money(m.sale):'미등록'),'현재 기록 투입 '+money(m.spent),'공정률 '+(m.progress===null?'미입력':fmt(m.progress)+'% (견적금액 입력 범위 '+fmt(m.coverage)+'%)'),'예상 총원가 '+(m.final===null?'잔여 비용 입력 필요':money(m.final)),'예상 공사차익 '+(m.profit===null?'미산출':money(m.profit))+' / 예상 차익률 '+(m.margin===null?'미산출':fmt(m.margin)+'%'),a.noRate?.length?'주의: 단가 미등록 '+a.noRate.join(', '):'',a.missDays?'주의: 인원 미입력 '+a.missDays+'건은 기존 계산에서 1명 처리됨':'','미등록 비용·간접비·세금은 별도 확인'].filter(Boolean).join('\n');
+    const unresolved=window.__fw50Audit?window.__fw50Audit(data.site,a).pending.length:0;const m=metrics(a,unresolved||raw===undefined||raw===null||raw===''?null:Number(raw));
+    el('Financial').textContent=['견적 합계 (VAT 별도) '+(m.sale?money(m.sale):'미등록'),'현재 기록 투입 '+money(m.spent),'공정률 '+(m.progress===null?'미입력':fmt(m.progress)+'% (견적금액 입력 범위 '+fmt(m.coverage)+'%)'),'예상 총원가 '+(unresolved?'미확인 원가 '+unresolved+'건 확인 필요':m.final===null?'잔여 비용 입력 필요':money(m.final)),'예상 공사차익 '+(m.profit===null?'미산출':money(m.profit))+' / 예상 차익률 '+(m.margin===null?'미산출':fmt(m.margin)+'%'),a.noRate?.length?'주의: 단가 미등록 '+a.noRate.join(', '):'',a.missDays?'주의: 인원 미입력 '+a.missDays+'건은 기존 계산에서 1명 처리됨':'','미등록 비용·간접비·세금은 별도 확인'].filter(Boolean).join('\n');
     el('FinSections').innerHTML=(a.secs||[]).filter(z=>!z.x.oh).map(z=>{const p=a.s.prog[z.id],known=p!==undefined&&p!==null&&p!=='';return `<div class="fwitem"><strong>${esc(z.label)}</strong><div class="fwmuted">견적 ${money(Number(z.x.amt))} · 투입 ${money(Number(a.spent[z.id]||0))} · 공정 ${known?fmt(Number(p))+'%':'미입력'}</div><div class="v49progress"><i style="width:${known?Math.max(0,Math.min(100,Number(p))):0}%"></i></div></div>`}).join('')||'<p class="fwmuted">등록 공종 없음</p>';
   }
   ev('FinSave',()=>{if(!requireSite())return;let s=V('v49Remaining');if(s!==''&&(!Number.isSafeInteger(Number(s))||Number(s)<0)){status('0 이상의 정수 비용을 입력하세요.');return}data.v49Budget={...(data.v49Budget||{})};if(s==='')delete data.v49Budget[data.site];else data.v49Budget[data.site]=Number(s);if(persist()){finRender();status('예상 잔여 비용 저장 완료')}});ev('FinCost',()=>go('cost'));
@@ -4289,12 +4291,88 @@ on('fwBackup',async()=>{try{let keys={};for(let i=0;i<localStorage.length;i++){l
   async function busy(fn){if(cloudBusy)return;cloudBusy=true;try{await fn()}catch(e){status(e.message||'클라우드 작업 실패')}finally{cloudBusy=false}}
   ev('CloudLogin',()=>busy(async()=>{let u=V('v49CloudURL').replace(/\/$/,''),k=V('v49CloudKey'),email=V('v49CloudEmail'),password=el('CloudPassword').value;if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(u)||!email||!password)throw Error('프로젝트 URL, 이메일, 비밀번호를 확인하세요.');let publicKey=k.startsWith('sb_publishable_');if(!publicKey){try{let p=k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');publicKey=JSON.parse(atob(p)).role==='anon'}catch{}}if(!publicKey)throw Error('공개용 키만 사용하세요. secret/service_role 키는 입력하면 안 됩니다.');session={url:u,key:k};try{let r=await cloudReq('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})},false);if(!r?.access_token||!r.user?.id)throw Error('로그인 정보 확인 실패');session.token=r.access_token;session.uid=r.user.id;el('CloudState').textContent='로그인: '+email;val('CloudPassword','');status('로그인 완료. 백업 암호를 입력하세요.')}catch(e){session=null;el('CloudState').textContent='연결 안 됨';throw e}}));
   ev('CloudLogout',()=>{if(cloudBusy)return;session=null;['CloudPassword','CloudPassphrase','CloudKey'].forEach(x=>val(x,''));el('CloudState').textContent='연결 안 됨';status('로그아웃 완료 (이 기기 세션 종료)')});
-  async function snapshot(){let keys={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(allowed(k))keys[k]=localStorage.getItem(k)}return {app:'field-fab',v:49,at:new Date().toISOString(),data:keys,photos:await dbOp('getAll')}}
+  async function snapshot(){let keys={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(allowed(k))keys[k]=localStorage.getItem(k)}return {app:'field-fab',v:50,at:new Date().toISOString(),data:keys,photos:await dbOp('getAll')}}
   async function remote(){let rows=await cloudReq('/rest/v1/field_fab_backups?select=user_id,updated_at,payload&user_id=eq.'+encodeURIComponent(session.uid));return rows?.[0]||null}
   ev('CloudPush',()=>busy(async()=>{if(!session?.token)throw Error('먼저 로그인하세요.');let pass=passphrase(),old=await remote();if(!confirm('암호화한 현재 앱 기록과 사진을 개인 클라우드에 업로드할까요?'+(old?'\n기존 클라우드 백업 '+old.updated_at+' 을 교체합니다.':'\n다른 기기의 기존 자료는 먼저 별도 백업하세요.')))return;let snap=await snapshot(),payload=await enc(snap,pass),body=JSON.stringify({user_id:session.uid,payload,updated_at:snap.at});if(new Blob([body]).size>20*1024*1024)throw Error('암호화 백업이 20MB를 초과합니다. 기기 백업을 사용하세요.');await cloudReq('/rest/v1/field_fab_backups?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body});status('암호화 백업 업로드 완료 · '+snap.at)}));
   ev('CloudPull',()=>busy(async()=>{if(!session?.token)throw Error('먼저 로그인하세요.');let pass=passphrase(),r=await remote();if(!r)throw Error('클라우드 백업이 없습니다.');let snap;try{snap=await dec(r.payload,pass)}catch{throw Error('복호화 실패. 백업 암호를 확인하세요.')}if(snap.app!=='field-fab'||!snap.data||!Array.isArray(snap.photos))throw Error('백업 형식 오류');if(!confirm('클라우드 백업 '+r.updated_at+' 을 파일로 내려받을까요? 현재 기기 자료는 아직 변경되지 않습니다.'))return;download(JSON.stringify(snap),'field-fab-cloud-'+date()+'.json');status('다운로드 완료. 홈 → 백업 가져오기로 복원하세요.')}));ev('CloudLocal',()=>$('fwBackup').click());
   const baseRefresh=refresh;
   refresh=function(){baseRefresh();if(view==='overview')finRender();if(view==='order')orderRender();if(view==='plan')plansRender();if(view==='sheet'&&sheetSite!==data.site){sheetRows=[];el('SheetList').textContent='';el('SheetPreview').textContent=''}if(view==='jarvis')el('Answer').textContent=summary()};
+})();
+(function auditExtension(){
+'use strict';
+const typ={labor:'인건비',equip:'장비비',mat:'자재비',receipt:'영수증',vendor:'인력·업체 단가',head:'인원·공수',overlap:'중복·변경 확인'};
+const siteKey=s=>String(s||'').replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s+/g,' ').trim();
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
+const tokens=s=>String(s||'').split(/[,，;\n]+/).map(norm).filter(x=>x&&!/^(x|없음|해당없음|해당 없음|미사용|[-–—])$/i.test(x));
+const parseCrew=s=>{let m=s.match(/^(.*?)\s*(\?|[0-9]+)\s*명(?:\s+([0-9]*\.?[0-9]+))?\s*$/);if(m)return {name:m[1].trim(),head:m[2],g:m[3]||'1'};m=s.match(/^(.*?)\s+([01]\.\d)\s*$/);return {name:m?m[1].trim():s,head:null,g:m?m[2]:'1'}};
+const asId=(kind,d,label)=>JSON.stringify([kind,d,label]);
+function stateFor(site){let all=read('zw_site',{}),s=own(all,site)?all[site]:{};return {all,s:{...s,ests:s.ests||[],map:s.map||{},lump:s.lump||{},extra:s.extra||[],prog:s.prog||{},audit50:s.audit50||{}}}}
+function storeSite(site,fn){try{let {all,s}=stateFor(site);fn(s);Object.defineProperty(all,site,{value:s,enumerable:true,configurable:true,writable:true});localStorage.setItem('zw_site',JSON.stringify(all));return true}catch{msg('원가 저장 실패. 기기 저장 공간을 확인하세요.');return false}}
+function collect(site,a,log,receipts,stored,cfg){
+ const pending=[],done=[],seen=new Set(),extra=stored.extra||[],answers=stored.audit50||{},vendors=a?.V||{},extraIds=new Set(extra.map(x=>String(x.id)));
+ function push(q){if(seen.has(q.id))return;seen.add(q.id);let ans=own(answers,q.id)?answers[q.id]:null;const valid=ans&&(ans.mode==='none'&&String(ans.reason||'').trim()||ans.mode==='linked'&&extraIds.has(String(ans.costId)));if(q.action==='expense'&&valid){done.push({...q,answer:ans});return}pending.push({...q,answer:ans||null})}
+ function question(kind,d,label,desc,action='expense',amount=null){push({kind,date:d,label,desc,action,amount,id:asId(kind,d,label)})}
+ if(!site)return {pending,done};
+ if(!a)question('overlap','','원가 자료 확인','원가 데이터를 읽지 못했습니다. 현장 원가 화면을 확인하세요.','cost');
+ for(const name of Object.keys(vendors)){
+   const info=vendors[name],rate=own(cfg,name)?cfg[name]:null;
+   if(a.noRate?.includes(name))question('vendor','',name,'일보에 투입된 업체입니다. '+(rate?.mode==='lump'?'현장별 도급금액을 입력하세요.':'업체 단가를 등록하세요.'),rate?.mode==='lump'?'cost':'rates');
+   else if(!rate)question('vendor','',name,'기본 단가가 적용된 업체입니다. 실제 단가를 설정에서 확인·저장하세요.','rates');
+   else if(rate.mode==='tier'&&info.list.some(x=>!Number.isFinite(Number(rate.tier?.[x.h-1]))||Number(rate.tier?.[x.h-1])<=0))question('vendor','',name,'실제 투입 인원에 해당하는 차등단가가 비어 있거나 범위를 초과합니다.','rates');
+   if(info.miss)question('head','',name,'저장된 일보 '+info.miss+'건에 인원수가 빠져 있습니다. 검색에서 해당 일보를 수정하세요.','search');
+ }
+ for(const r of log||[]){for(const b of r.blocks||[]){if(siteKey(b.site)!==siteKey(site))continue;const d=String(r.d||'');
+   for(const token of tokens(b.crew)){let c=parseCrew(token);if(!c.name)continue;if(!own(vendors,c.name))question('labor',d,token,'기존 업체 원가에 집계되지 않은 인력입니다. 일일 배부원가 또는 실제 비용을 확인하세요.')}
+   for(const [k,raw] of [['equip',b.equip],['mat',b.mat]])for(const t of tokens(raw))question(k,d,t,'일보에 기록된 '+typ[k]+' 항목입니다. 실제 비용을 등록하거나 이미 포함된 비용과 연결하세요.');
+ }}
+ for(const r of receipts||[]){if(siteKey(r.site)!==siteKey(site))continue;push({kind:'receipt',date:String(r.date||''),label:r.vendor+' · '+fmt(r.amount)+'원',desc:'저장된 영수증의 원가 반영 여부를 확인하세요. 부가세 기준에 맞는 실제 원가를 입력하세요.',action:'expense',amount:Number(r.amount)>0?Number(r.amount):null,id:asId('receipt',String(r.date||''),String(r.id))})}
+ for(const [id,ans] of Object.entries(answers)){if(seen.has(id)||ans.mode!=='linked'||!extraIds.has(String(ans.costId)))continue;let label=ans.label||'이전 기록';push({kind:'overlap',date:ans.date||'',label,desc:'원본 일보·영수증이 바뀌었거나 기존 업체 원가로 자동 집계되기 시작했습니다. 연결 비용의 중복 여부를 확인하세요.',action:'orphan',oldId:id,id:asId('overlap',ans.date||'',id)})}
+ pending.sort((x,y)=>String(y.date).localeCompare(String(x.date))||x.kind.localeCompare(y.kind));done.sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+ return {pending,done}
+}
+function getAudit(site,a){let {s}=stateFor(site),v=typeof a==='undefined'?(site?window.__fw49Analyze?.(site):null):a;return collect(site,v,read('rb_log',[]),data.receipts||[],s,read('zw_vend',{}))}
+window.__fw50Audit=(site,a)=>{try{return getAudit(site,a)}catch{return {pending:[{kind:'overlap',label:'원가 확인 오류',desc:'원가 자료를 확인하세요.',action:'cost',date:'',id:'error'}],done:[]}}};
+const fixture={V:{팀:{miss:0,list:[{h:2}]}},noRate:[]};const sampleLog=[{d:'2026-12-14',blocks:[{site:'A',crew:'김반장, 팀 2명',equip:'굴삭기 1대',mat:'경계석 100본'}]}];const sample=collect('A',fixture,sampleLog,[],{extra:[],audit50:{}},{팀:{mode:'day',rate:100000}});if(sample.pending.length!==3||sample.pending.filter(x=>x.kind==='labor').length!==1)throw Error('audit self-test');
+const homeCard=document.createElement('div');homeCard.className='card';homeCard.id='fw50HomeAudit';homeCard.innerHTML='<h2>확인 필요 <span id="fw50Count" style="font-size:13px;color:var(--sub)"></span></h2><div id="fw50HomeText" class="fwmuted"></div><button type="button" class="fwbtn fwprimary" data-go="audit" style="width:100%;margin-top:10px">원가 확인하기</button>';
+$('fwMetrics').insertAdjacentElement('afterend',homeCard);
+panel.insertAdjacentHTML('beforeend',sect('audit',card('원가 확인 필요',`<p class="fwmuted">저장된 일보의 인력·장비·자재와 저장 영수증을 점검합니다. 기존 원가에 포함된 항목은 연결하고, 새 비용은 금액을 입력하세요. 아무 비용도 기록되지 않은 실제 거래는 자동으로 알 수 없습니다.</p><div id="fw50Summary" class="fwresult"></div><div id="fw50Questions"></div><details class="fold" style="margin-top:12px"><summary>확인 완료 내역</summary><div class="foldbody" id="fw50Done"></div></details>`)));
+let current={pending:[],done:[]}, expanded=null, currentSite='';
+function auditBtn(label,act,id,primary=false){return `<button type="button" class="fwbtn${primary?' fwprimary':''}" data-audit="${act}" data-key="${esc(id)}">${label}</button>`}
+function renderQuestion(q){
+ const title=esc(typ[q.kind]||'원가')+' · '+esc(q.label);
+ let detail='';
+ if(q.action==='expense'){detail=auditBtn('금액·반영 여부 확인','open',q.id,true);if(expanded===q.id){const {s}=stateFor(data.site),choices=s.extra.slice().sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))).map(x=>`<option value="${esc(x.id)}">${esc((x.d||'날짜 없음')+' · '+(x.memo||'기타 비용')+' · '+fmt(x.amt)+'원')}</option>`).join('');detail+=`<div class="fwfields" style="margin-top:8px"><label>새 원가 금액 (원, 견적과 같은 VAT 기준)</label><input id="fw50Amount" type="number" min="1" step="1" inputmode="numeric" value="${q.amount??''}" placeholder="실제 또는 내부 배부 금액"><label>비용 메모 / 포함 사유</label><input id="fw50Reason" placeholder="예: 견적 포함, 사내 장비, 거래명세서 확인"><label>기존 비용 연결 (중복 집계 방지)</label><select id="fw50Existing"><option value="">이미 등록된 비용 선택</option>${choices}</select><div class="fwgrid">${auditBtn('새 비용 등록','add',q.id,true)}${auditBtn('기존 비용 연결','link',q.id)}${auditBtn('별도 비용 없음','none',q.id)}${auditBtn('나중에 확인','close',q.id)}</div></div>`}}
+ else if(q.action==='rates')detail=auditBtn('단가 설정 열기','rates',q.id,true);
+ else if(q.action==='cost')detail=auditBtn('현장 원가 열기','cost',q.id,true);
+ else if(q.action==='search')detail=auditBtn('기록 검색','search',q.id,true);
+ else if(q.action==='orphan')detail=auditBtn('연결 해제 (비용은 유지)','orphan',q.id);
+ return `<div class="fwitem"><strong>${title}</strong><div class="fwmuted">${esc(q.date||'전체 기록')} · ${esc(q.desc)}</div><div style="margin-top:8px">${detail}</div></div>`
+}
+function refreshAudit(){
+ if(currentSite!==data.site){currentSite=data.site;expanded=null}current=window.__fw50Audit(data.site);
+ const n=current.pending.length;$('fw50Count').textContent=data.site?n+'건':'';$('fw50HomeText').textContent=!data.site?'현장을 선택하면 비용 확인 항목이 표시됩니다.':n?['미확인 '+n+'건',...Object.entries(typ).map(([k,t])=>{let c=current.pending.filter(x=>x.kind===k).length;return c?t+' '+c+'건':null}).filter(Boolean)].join(' · '):'기록에서 발견된 미확인 비용이 없습니다. (미기록 비용은 별도 확인)';
+ if(view!=='audit')return;
+ $('fw50Summary').textContent=!data.site?'홈에서 현장을 먼저 선택하세요.':`미확인 ${n}건 / 확인 완료 ${current.done.length}건\n${n?'미확인 원가가 있어 예상 차익률 계산을 보류합니다.':'저장된 기록 기준으로 확인이 끝났습니다. 전체 실제 원가의 완전성을 보증하지는 않습니다.'}`;
+ $('fw50Questions').innerHTML=current.pending.map(renderQuestion).join('')||'<p class="fwmuted">확인할 기록이 없습니다.</p>';
+ $('fw50Done').innerHTML=current.done.map(q=>item(typ[q.kind]+' · '+q.label,(q.date||'')+' · '+(q.answer.mode==='none'?'별도 비용 없음: '+q.answer.reason:'기존/신규 비용 연결'),auditBtn('다시 확인','reopen',q.id))).join('')||'<p class="fwmuted">확인 완료 기록 없음</p>';
+}
+function handleAudit(act,id){if(!requireSite())return;let q=[...current.pending,...current.done].find(x=>x.id===id);if(!q)return;if(act==='open'){expanded=expanded===id?null:id;refreshAudit();return}if(act==='close'){expanded=null;refreshAudit();return}if(act==='rates'){oldShow('S');$('s_vends')?.scrollIntoView({block:'start'});return}if(act==='cost'){go('cost');return}if(act==='search'){oldShow('Q');return}
+ if(act==='reopen'||act==='orphan'){if(!confirm('확인 연결만 해제합니다. 등록된 원가 금액은 삭제하지 않습니다. 계속할까요?'))return;if(storeSite(data.site,s=>delete s.audit50[act==='orphan'?q.oldId:q.id])){expanded=null;refresh();msg('연결 해제. 기존 원가를 확인하세요.')}return}
+ const {s}=stateFor(data.site),note=$('fw50Reason')?.value.trim()||'',amount=Number($('fw50Amount')?.value),costId=$('fw50Existing')?.value;
+ if(act==='add'){if(!Number.isSafeInteger(amount)||amount<=0){msg('실제 원가 금액을 양의 정수로 입력하세요.');return}if(!confirm('같은 비용이 이미 원가에 포함되어 있지 않은지 확인했나요? '+fmt(amount)+'원을 기타 비용에 추가합니다.'))return}
+ if(act==='link'&&!s.extra.some(x=>String(x.id)===costId)){msg('기존 비용을 선택하세요.');return}
+ if(act==='none'&&!note){msg('별도 비용이 없는 사유를 입력하세요.');return}
+ if(!['add','link','none'].includes(act))return;
+ if(storeSite(data.site,st=>{let answer={label:q.label,date:q.date,kind:q.kind,checkedAt:new Date().toISOString()};if(act==='add'){const newId='audit50-'+uid();st.extra.push({id:newId,d:q.date||date(),memo:typ[q.kind]+' · '+q.label+(note?' · '+note:''),amt:amount,sec:'',audit50:q.id});answer.mode='linked';answer.costId=newId}else if(act==='link'){answer.mode='linked';answer.costId=costId}else{answer.mode='none';answer.reason=note}st.audit50[q.id]=answer})){expanded=null;refresh();msg('원가 확인 저장 완료')}
+}
+$('fw_audit').addEventListener('click',e=>{let b=e.target.closest('[data-audit]');if(b)handleAudit(b.dataset.audit,b.dataset.key)});
+const rCard=document.createElement('div');rCard.className='card';rCard.style.cssText='margin-bottom:12px';rCard.innerHTML='<div class="switchRow"><strong>오늘 일보 · 빠른 업무</strong><button id="fw50VoiceOpen" class="chipbtn" type="button" style="flex:0 0 auto">🎙 음성 입력</button></div><div id="fw50ReportAlert" class="hint">일보 저장 후 원가 누락을 확인할 수 있습니다.</div><button id="fw50ReportAudit" type="button" class="chipbtn" style="width:100%;margin-top:7px">원가 확인 필요 보기</button>';
+$('r_todayCard').insertAdjacentElement('beforebegin',rCard);
+function selectReportSite(){let s=siteKey($('r_site').value);if(!s){msg('현장명을 먼저 입력하세요.');return false}if(data.site!==s){data.site=s;data.sites=[...new Set([...data.sites,s])];if(!persist())return false}return true}
+$('fw50VoiceOpen').addEventListener('click',()=>{if($('r_site').value)selectReportSite();show('voice');if(!$('fwVoiceSite').value)$('fwVoiceSite').value=data.site||''});
+$('fw50ReportAudit').addEventListener('click',()=>{if(!selectReportSite()){alert('현장명을 먼저 입력하세요.');return}show('audit')});
+window.__fw50ReportSaved=()=>{let sites=[1,2,3].map(i=>i===1?$('r_site').value:($('r_blk'+i).style.display!=='none'?$('r_site'+i).value:'')).map(siteKey).filter(Boolean);let ss=[...new Set(sites)],parts=ss.map(s=>s+' '+window.__fw50Audit(s).pending.length+'건');$('fw50ReportAlert').textContent=parts.length?'저장된 일보 기준 원가 확인 필요: '+parts.join(' / '):'현장명이 기록되지 않았습니다.'};
+let prevRefresh=refresh;refresh=function(){prevRefresh();refreshAudit()};
 })();
 show('home');
 })();
